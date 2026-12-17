@@ -25,7 +25,9 @@ LDRD_RE  = re.compile(r'^ldr\s+d\d+,\[(\w+),\s*#(?:0x)?([0-9a-fA-F]+)\]')
 MOVB_RE  = re.compile(r'^mov\s+(w\d+),#(?:0x)?([0-9a-fA-F]+)$')
 
 @contextlib.contextmanager
-def open_so(so_path):
+def open_so(so_path, project_dir=None):
+    """Mo + auto-analyze 1 .so. project_dir=None: project tam (xoa sau khi xong).
+    project_dir=<thu muc>: giu project Ghidra + LUU annotation (mo lai bang Ghidra GUI) -- dung boi `odeob deob --project`."""
     import pyghidra
     try: already = pyghidra.started()
     except Exception: already = False
@@ -34,16 +36,23 @@ def open_so(so_path):
     have_new = all(hasattr(pyghidra, n) for n in ("open_project","program_loader","program_context"))
     if have_new:
         import tempfile, shutil
-        proj = tempfile.mkdtemp(prefix="odeob_ghidra_"); name = os.path.basename(so_path)
+        keep = project_dir is not None
+        proj = os.path.abspath(project_dir) if keep else tempfile.mkdtemp(prefix="odeob_ghidra_")
+        if keep: os.makedirs(proj, exist_ok=True)
+        name = os.path.basename(so_path)
         try:
             with pyghidra.open_project(proj, "deob", create=True) as project:
+                if project.getProjectData().getFile("/" + name) is not None:      # chay lai: thay ban cu
+                    project.getProjectData().getFile("/" + name).delete()
                 ld = pyghidra.program_loader().project(project).source(so_path).name(name)
                 with ld.load() as lr: lr.save(pyghidra.task_monitor())
                 with pyghidra.program_context(project, "/" + name) as program:
                     pyghidra.analyze(program)
                     sys.stderr.write("[open_so] API = current\n")
                     yield FlatProgramAPI(program)
-        finally: shutil.rmtree(proj, ignore_errors=True)
+                    if keep: program.save("odeob annotations", pyghidra.task_monitor())
+        finally:
+            if not keep: shutil.rmtree(proj, ignore_errors=True)
     else:
         import warnings
         with warnings.catch_warnings():
@@ -285,9 +294,11 @@ def _const_bss_from_varnode(vn, bss_lookup, _depth=0, _seen=None):
                 out |= _const_bss_from_varnode(iv, bss_lookup, _depth + 1, _seen)
 
     elif op == PcodeOp.MULTIEQUAL:
-        # SSA phi node: moi nhanh dung _seen RIENG (copy) de khong chan cheo nhanh.
+        # SSA phi node: HOP cac nhanh. Dung CHUNG _seen (Tuan D): ket qua la hop moi hang .bss
+        # dat toi duoc, nen chung hay rieng cho cung tap; ban copy _seen cu bung no theo cap so nhan
+        # tren ham bi CFF (dispatcher tao chuoi phi long nhau) -> treo o check_password str+bcf+fla.
         for iv in ins:
-            out |= _const_bss_from_varnode(iv, bss_lookup, _depth + 1, set(_seen))
+            out |= _const_bss_from_varnode(iv, bss_lookup, _depth + 1, _seen)
 
     elif op in (PcodeOp.LOAD,):
         pass  # dia chi lay tu bo nho -> khong chung minh -> bo.

@@ -105,7 +105,7 @@ CALL_CLOBBER = ["x%d" % i for i in range(19)]
 
 def run_paths(program, start, st0, stop, func_body, max_ins=MAX_INS, max_paths=MAX_PATHS):
     """Thuc thi tu `start`. stop(addr)->True: dung TRUOC lenh do. Tra list (ly_do, addr, St).
-    Ly do: 'stop' | 'ret' | 'leave' | 'indirect' | 'budget' | 'paths'."""
+    Ly do: 'stop' | 'ret' | 'tailcall' | 'noreturn' | 'leave' | 'indirect' | 'budget' | 'paths'."""
     from ghidra.program.model.pcode import PcodeOp as P
     listing = program.getListing(); lang = program.getLanguage()
     af = program.getAddressFactory().getDefaultAddressSpace()
@@ -116,13 +116,16 @@ def run_paths(program, start, st0, stop, func_body, max_ins=MAX_INS, max_paths=M
             a = af.getAddress(pc)
             if idx == 0:
                 if stop(a): done.append(("stop", a, st)); break
-                if not func_body.contains(a): done.append(("leave", a, st)); break
+                if not func_body.contains(a):        # ra khoi than ham: vao dau 1 ham khac = tail call (b printf)
+                    done.append(("tailcall" if program.getFunctionManager().getFunctionAt(a) else "leave", a, st)); break
                 if n >= max_ins: done.append(("budget", a, st)); break
             ins = listing.getInstructionAt(a)
             if ins is None: done.append(("leave", a, st)); break
             ops = ins.getPcode(); nxt = None; end = False
             if ins.getFlowType().isCall() and idx == 0:          # call ngoai: clobber, di tiep
                 for r in CALL_CLOBBER: _wr(st, _regvn(lang, r), None)
+                if ins.getFallThrough() is None:     # CALL_TERMINATOR: tail call `b printf` (hoac noreturn) = thoat ham
+                    done.append(("tailcall", a, st)); break
                 pc, idx, n = ins.getFallThrough().getOffset(), 0, n + 1; continue
             i = idx
             while i < len(ops):
@@ -229,8 +232,55 @@ def find_dispatcher(program, func):
             if x in region or not _is_disp_block(program, blocks[x], sreg): continue
             region.add(x); todo.extend(succ[x])
         if len(region) >= 2:
-            return {"head": h, "sreg": sreg, "region": region, "blocks": blocks, "succ": succ, "pred": pred}
-    return None
+            return {"head": h, "heads": {h}, "extra_ins": set(), "sreg": sreg, "region": region,
+                    "blocks": blocks, "succ": succ, "pred": pred}
+    return _find_replicated(program, blocks, succ, pred)
+
+def _find_replicated(program, blocks, succ, pred):
+    """Tuan D: backend -O2 co the NHAN BAN (tail-duplicate) dispatcher: khong con 1 khoi head co >=3 canh vao,
+    ma cap `cmp wS,X ; b.cond` dau cay nam o CUOI khoi entry va CUOI khoi cap nhat S (vd check_password _fla).
+    sreg = thanh ghi duoc cmp o nhieu khoi-dispatch thuan nhat; vung D = cac khoi thuan + khoi chi co `b` vao D;
+    heads = khoi D co canh vao tu ngoai + cap cmp/b.cond o duoi khoi ngoai D ma moi successor deu trong D."""
+    def cmp_reg(b):            # khoi-dispatch thuan: [mov/movk hang]* cmp wS,X b.cond
+        ins = _instrs(program, b)
+        cm = [i for i in ins if i.getMnemonicString().lower() == "cmp"]
+        if len(ins) < 2 or not cm or not ins[-1].getMnemonicString().lower().startswith("b."): return None
+        r = str(cm[0].getOpObjects(0)[0]).lower()
+        return r if _is_disp_block(program, b, r) else None
+    cnt = collections.Counter(r for r in map(cmp_reg, blocks.values()) if r)
+    if not cnt: return None
+    sreg, k = cnt.most_common(1)[0]
+    if k < 2: return None
+    region = {s for s, b in blocks.items() if cmp_reg(b) == sreg}
+    # khoi khong co cmp nhung chi chuan bi/nhay vao D: `b` don, hoac mov/movk hang vao thanh ghi TAM (khac sreg) roi
+    # roi xuong khoi cmp (Ghidra cat khoi tai dich cua ldr-literal cua DefaultCase gia). Khoi gan sreg la case, khong lay.
+    grow = True
+    while grow:
+        grow = False
+        for s, b in blocks.items():
+            if s in region or not succ[s] or not succ[s] <= region or not _is_disp_block(program, b, sreg): continue
+            ins = _instrs(program, b)
+            if any(i.getMnemonicString().lower() == "cmp" for i in ins): continue
+            if any(i.getMnemonicString().lower() in ("mov", "movk") and str(i.getOpObjects(0)[0]).lower() == sreg for i in ins): continue
+            region.add(s); grow = True
+    heads, extra = {s for s in region if any(p not in region for p in pred[s])}, set()
+    for s, b in blocks.items():
+        if s in region: continue
+        ins = _instrs(program, b)
+        if len(ins) >= 2 and ins[-2].getMnemonicString().lower() == "cmp" and ins[-1].getMnemonicString().lower().startswith("b.") \
+           and str(ins[-2].getOpObjects(0)[0]).lower() == sreg and succ[s] and succ[s] <= region:
+            heads.add(ins[-2].getAddress().getOffset())
+            extra |= {ins[-2].getAddress().getOffset(), ins[-1].getAddress().getOffset()}
+    for s in [x for x in heads if x in region and _instrs(program, blocks[x])[0].getMnemonicString().lower().startswith("b.")]:
+        # khoi D mo dau bang b.cond (Ghidra cat ngay sau cmp): co dieu kien tinh o khoi truoc -> head la lenh cmp do
+        for pr in pred[s]:
+            last = _instrs(program, blocks[pr])[-1]
+            if pr not in region and last.getMnemonicString().lower() == "cmp" and str(last.getOpObjects(0)[0]).lower() == sreg:
+                heads.add(last.getAddress().getOffset()); extra.add(last.getAddress().getOffset())
+        heads.discard(s)
+    if len(heads) < 2: return None
+    return {"head": None, "heads": heads, "extra_ins": extra, "sreg": sreg, "region": region,
+            "blocks": blocks, "succ": succ, "pred": pred}
 
 def _is_default(program, blk):
     """DefaultCase cua O-MVLL: ldr x?,<literal> ; blr x? (byte rac phia sau)."""
@@ -243,23 +293,24 @@ def analyze(flat, program, func):
     d = find_dispatcher(program, func)
     if d is None: return None
     af = program.getAddressFactory().getDefaultAddressSpace(); body = func.getBody()
-    H, sreg, blocks = d["head"], d["sreg"], d["blocks"]
-    in_D = set()
+    sreg, blocks, heads = d["sreg"], d["blocks"], d["heads"]
+    in_D = set(d["extra_ins"])
     for s in d["region"]:
         for ins in _instrs(program, blocks[s]): in_D.add(ins.getAddress().getOffset())
     # (2) entry -> dispatcher: state0 + gia tri bat bien (thanh ghi chi gan o entry)
     st = St(); set_reg(program, st, "sp", SP0, 8)
-    ends = run_paths(program, func.getEntryPoint(), st, lambda a: a.getOffset() == H, body)
+    ends = run_paths(program, func.getEntryPoint(), st, lambda a: a.getOffset() in heads, body)
     ends = [e for e in ends if e[0] == "stop"]
     if len(ends) != 1: return {"dispatcher": d, "error": "entry->dispatcher %d path" % len(ends)}
-    st0 = ends[0][2]; s0 = reg_val(program, st0, sreg)
+    st0 = ends[0][2]; s0 = reg_val(program, st0, sreg); H = ends[0][1].getOffset()
+    if s0 is None: return None        # S ban dau khong phai hang (switch tren tham so, VM doc opcode) -> khong phai CFF
     # Trang thai BAT BIEN tai dispatcher = MEET (giao) moi trang thai quay ve dispatcher (diem bat dong).
     # Bat dau = st0 (sau entry); byte nao khac nhau giua cac back-edge -> TOP. Lap toi khi on dinh.
     inv = st0.copy()
 
-    def map_state(s):
+    def map_state(s, h):
         st = inv.copy(); set_reg(program, st, sreg, s)
-        r = run_paths(program, af.getAddress(H), st, lambda a: a.getOffset() not in in_D, body, 200, 4)
+        r = run_paths(program, af.getAddress(h), st, lambda a: a.getOffset() not in in_D, body, 200, 4)
         tg = [e[1].getOffset() for e in r if e[0] == "stop"]
         return tg[0] if len(tg) == 1 else None
 
@@ -267,22 +318,28 @@ def analyze(flat, program, func):
         case_cache, back = {}, []
         def case_succ(c):
             if c in case_cache: return case_cache[c]
-            r = run_paths(program, af.getAddress(c), inv, lambda a: a.getOffset() == H, body)
+            r = run_paths(program, af.getAddress(c), inv, lambda a: a.getOffset() in heads, body)
             out = {"next": set(), "exit": 0, "unresolved": 0}
             for why, a, st in r:
                 if why == "stop":
                     back.append(st); v = reg_val(program, st, sreg)
                     if v is None: out["unresolved"] += 1
-                    else: out["next"].add(v)
-                elif why == "ret": out["exit"] += 1
+                    else:
+                        out["next"].add(v); arrive[v].add(a.getOffset())
+                        # trang thai CU THE khi vao case cua S=v (MEET cac path toi): giu hang so do case
+                        # TRUOC nap (vd khoa x12 cua stub chuoi) ma inv toan cuc da xoa -> emu chuoi theo case
+                        arr_st[v] = st.copy() if v not in arr_st else St({k: x for k, x in arr_st[v].m.items() if st.m.get(k) == x})
+                elif why in ("ret", "tailcall"): out["exit"] += 1
                 else: out["unresolved"] += 1
             case_cache[c] = out; return out
         states, edges, default_states, unmapped = {}, collections.defaultdict(set), set(), set()
+        arrive = collections.defaultdict(set); arrive[s0].add(H); arr_st = {s0: st0.copy()}
         todo = [s0]
         while todo:
             s = todo.pop()
             if s in states or s in default_states or s in unmapped: continue
-            c = map_state(s)
+            cs = {map_state(s, h) for h in arrive[s]}      # moi ban sao dispatcher phai cho CUNG case
+            c = cs.pop() if len(cs) == 1 else None
             if c is None: unmapped.add(s); continue
             if c in blocks and _is_default(program, blocks[c]):
                 default_states.add(s); continue
@@ -293,10 +350,10 @@ def analyze(flat, program, func):
         inv = St(new)
     cases = sorted(set(states.values()))
     default_blocks = [s for s in blocks if s not in d["region"] and _is_default(program, blocks[s])]
-    return {"meet_iters": it_no + 1, "dispatcher": d, "head": H, "sreg": sreg, "state0": s0, "states": states,
+    return {"meet_iters": it_no + 1, "dispatcher": d, "head": H, "heads": sorted(heads), "sreg": sreg, "state0": s0, "states": states,
             "edges": {c: sorted(v) for c, v in edges.items()}, "case_info": case_cache,
             "cases": cases, "default_states": sorted(default_states), "unmapped": sorted(unmapped),
-            "default_blocks": default_blocks}
+            "default_blocks": default_blocks, "inv": inv, "arrive_state": arr_st}
 
 def recovered_cc(res):
     """CC cua do thi khoi phuc: nut = ENTRY + case + EXIT; canh = ENTRY->case0, case->case, case->EXIT."""

@@ -9,3 +9,5 @@ demo/output/
 __pycache__/
 .DS_Store
 freeze_*.tgz
+corpus/omvll-logs/
+corpus/runs_last.txt

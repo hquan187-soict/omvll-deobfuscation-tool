@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# odeob --- launcher cua cong cu (macOS). Dat bien moi truong cho Ghidra/Java roi goi cli.py trong venv.
+#   ./odeob obfuscate src.c -o out.so --str --bcf --fla
+#   ./odeob detect a.so b.so
+#   ./odeob deob a.so [--entry ten_ham] [--project ghidra_proj] [--json out.json]
+#   ./odeob doctor
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}"
+if [ -z "${JAVA_HOME:-}" ] && [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home)"; fi
+PY="${ODEOB_PYTHON:-$ROOT/venv/bin/python}"
+exec "$PY" "$ROOT/corpus/ghidra_scripts/cli.py" "$@" 2> >(grep -v "^INFO \|^WARN \|^\[open_so\]" >&2)

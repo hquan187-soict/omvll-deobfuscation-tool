@@ -225,6 +225,14 @@ def emulate_to(program, func, target, buf, lib, use_userop=True, stop_at_target=
                             th.overrideCounter(s); forced += 1; break
     except Exception as e:
         status = "EXC@%s: %s" % (th.getCounter(), str(e).splitlines()[0][:160])
+    written = scan_bss(program, st)
+    raw = bytes((x & 0xff) for x in st.inspectConcrete(buf, MAX_STR)) if buf is not None else b""
+    nul = raw.find(0)
+    return {"status": status, "plain": raw[:nul] if nul >= 0 else raw, "steps": steps,
+            "forced": forced, "target": "%s(%s)" % (target, tkind), "bss_written": written,
+            "stop_call": stop_call, "stop_args": stop_args}
+
+def scan_bss(program, st):
     # quet TOAN BO .bss sau emulate: moi chuoi printable (>=2B, ket thuc NUL) da duoc ghi
     bss = program.getMemory().getBlock(".bss")
     blen = int(bss.getSize()) if bss is not None else 0    # ban clean co the khong co .bss
@@ -237,11 +245,61 @@ def emulate_to(program, func, target, buf, lib, use_userop=True, stop_at_target=
         if j - i >= 2 and (j == blen or braw[j] == 0):
             written.append((bss.getStart().add(i).toString(), braw[i:j].decode("latin-1"))); i = j
         else: i = max(j, i + 1)
-    raw = bytes((x & 0xff) for x in st.inspectConcrete(buf, MAX_STR)) if buf is not None else b""
-    nul = raw.find(0)
-    return {"status": status, "plain": raw[:nul] if nul >= 0 else raw, "steps": steps,
-            "forced": forced, "target": "%s(%s)" % (target, tkind), "bss_written": written,
-            "stop_call": stop_call, "stop_args": stop_args}
+    return written
+
+def step_instruction(th, composed):
+    """1 lenh, CALLOTHER (NEON_ushl) di qua thu vien `composed` (thread mac dinh khong co userop nay)."""
+    from ghidra.program.model.pcode import PcodeOp
+    th.stepPcodeOp()
+    while True:
+        fr = th.getFrame()
+        if fr is None: return
+        if fr.isFinished(): th.stepPcodeOp(); return
+        op = fr.getCode().get(fr.index())
+        if op.getOpcode() == PcodeOp.CALLOTHER: th.getExecutor().step(fr, composed)
+        else: th.stepPcodeOp()
+
+def emulate_case(program, func, start, inv_bytes, lib, max_steps=MAX_STEPS):
+    """Tuan D --- emu VAO THANG 1 case CFF: nap trang thai bat bien tai dispatcher (inv_bytes: {(space, off): byte}
+    tu deob_cff, gom S=state cua case, hang so trong thanh ghi, sp), dat PC = dau case roi chay TU NHIEN
+    (S cu the -> dispatcher tu dan sang case ke tiep; call ngoai bo qua, x0=0) toi ret/budget.
+    Ly do: duoi CFF re nhanh that thanh csel tren gia tri chuong trinh, emu tu entry (emulate_to) khong lai
+    duoc toi case can chuoi; vao thang moi case thi moi stub giai chuoi deu duoc chay it nhat 1 lan."""
+    from ghidra.pcode.emu import PcodeEmulator
+    import jpype
+    lang = program.getLanguage(); listing = program.getListing(); body = func.getBody()
+    emu = PcodeEmulator(lang); load_memory(emu, program)
+    th = emu.newThread(); ar = th.getArithmetic(); st = th.getState()
+    JB = jpype.JArray(jpype.JByte)
+    spaces = {"register": lang.getAddressFactory().getRegisterSpace(),
+              "ram": program.getAddressFactory().getDefaultAddressSpace()}
+    for (sp, off), b in inv_bytes.items():
+        if sp in spaces: st.setVar(spaces[sp].getAddress(off), 1, True, JB([b - 256 if b > 127 else b]))
+    r30 = lang.getRegister("x30")
+    st.setVar(r30, ar.fromConst(jpype.JLong(RET_SENTINEL), jpype.JInt(8)))
+    th.overrideContextWithDefault(); th.setCounter(start)
+    composed = th.getUseropLibrary().compose(lib)
+    from ghidra.program.model.pcode import PcodeOp
+    from ghidra.pcode.exec import PcodeExecutorStatePiece
+    RSN = PcodeExecutorStatePiece.Reason.INSPECT
+    steps, status, calls = 0, "budget", []
+    try:
+        while steps < max_steps:
+            pc = th.getCounter()
+            if pc.getOffset() == RET_SENTINEL: status = "ret"; break
+            if not body.contains(pc): status = "left-function"; break
+            ins = listing.getInstructionAt(pc)
+            if ins is None: status = "no-instr"; break
+            if ins.getFlowType().isCall():
+                calls.append((pc.getOffset(), [int.from_bytes(bytes((x & 0xff) for x in st.getVar(lang.getRegister("x%d" % k), RSN)),
+                              "little") for k in range(4)]))                     # doi so x0..x3 tai moi call (AAPCS64)
+                if ins.getFallThrough() is None: status = "tailcall"; break      # `b printf` = thoat ham
+                st.setVar(lang.getRegister("x0"), ar.fromConst(jpype.JLong(0), jpype.JInt(8)))
+                th.overrideCounter(ins.getFallThrough()); steps += 1; continue
+            step_instruction(th, composed); steps += 1
+    except Exception as e:
+        status = "EXC: %s" % str(e).splitlines()[0][:120]
+    return {"status": status, "steps": steps, "bss_written": scan_bss(program, st), "calls": calls}
 
 def sweep(program, func, gt):
     """Emu DOC LAP voi static: waypoint = DAU MOI basic block cua ham (v6 dung dich = lenh call chi
