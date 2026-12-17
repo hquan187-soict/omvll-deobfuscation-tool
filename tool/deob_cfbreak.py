@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-deob_cfbreak.py --- Tuan 8 --- O-MVLL ControlFlowBreaking deobfuscation-assist
-Ghidra PyGhidra script (CPython 3). Dat tai corpus/ghidra_scripts/.
+deob_cfbreak.py --- O-MVLL ControlFlowBreaking deobfuscation-assist
+Ghidra PyGhidra script (CPython 3). Dat tai tool/ (chay tu thu muc corpus/).
 
-Chay tu ./corpus/ (macOS, qua venv pyghidra):
-    Single file:  python ghidra_scripts/deob_cfbreak.py single <path.so> [entry_func]
-    Validate GT:  python ghidra_scripts/deob_cfbreak.py validate <path.so> <func> \
+Chay tu thu muc corpus/ cua repo (macOS, qua venv pyghidra):
+    Single file:  python ../tool/deob_cfbreak.py single <path.so> [entry_func]
+    Validate GT:  python ../tool/deob_cfbreak.py validate <path.so> <func> \
                       --gt bcf_ground_truth.json
-    Corpus eval:  python ghidra_scripts/deob_cfbreak.py eval \
+    Corpus eval:  python ../tool/deob_cfbreak.py eval \
                       --dir . --manifest manifest.json --gt bcf_ground_truth.json
 
 === CO CHE (verify tren binary D8, SPEC-CONTROL-FLOW-BREAKING.md) ===
@@ -32,10 +32,10 @@ indirection thuan (KHONG MBA/OpaqueConstants). Moi ham bi obfuscate sinh ra:
       Word 6-7 cua prologue = invalid opcode -> crash linear disassembly.
 
 Chien luoc: ANNOTATE, KHONG PATCH.
-  find_wrappers()  = W8.1  thu wrapper (scan FunctionManager + listing)
-  resolve_target() = W8.2  decode ADR+ADD truc tiep -> real_entry
-  annotate_cfbreak()= W8.3 plate comment + bookmark + to mau (khong doi byte)
-  eval_cfbreak()   = W8.4  harness: confusion matrix + so ground truth
+  find_wrappers()  = thu wrapper (scan FunctionManager + listing)
+  resolve_target() = decode ADR+ADD truc tiep -> real_entry
+  annotate_cfbreak()= plate comment + bookmark + to mau (khong doi byte)
+  eval_cfbreak()   = harness: confusion matrix + so ground truth
 
 Tai dung: open_so() tu detect_omvll.py; decode_adr/add/br tu cfg_diff.py.
 
@@ -162,7 +162,7 @@ def bytes_at(flat, addr, n):
     return bytes((x & 0xff) for x in flat.getBytes(addr, n))
 
 
-# ============ W8.1 --- find_wrappers() ============
+# ============ find_wrappers() ============
 
 def _instr_words(flat, listing, func):
     """Tra ve list (instruction, word32) cho 8 lenh dau cua func, theo
@@ -253,9 +253,9 @@ def _match_wrapper_words(words):
 
 
 def find_wrappers(flat, program):
-    """W8.1 --- Scan toan bo function, tim wrapper 8-instruction.
+    """Scan toan bo function, tim wrapper 8-instruction.
 
-    Bat 2 nguon theo luu y ky thuat trong mega-prompt:
+    Bat 2 nguon:
       (1) FunctionManager.getFunctions() --- wrapper la ham global, thuong co.
       (2) Neu Ghidra khong tao function cho dia chi nao do (bi inline/thunk/bo
           qua), ta KHONG scan toan listing mu quang o day --- thay vao do dua
@@ -264,7 +264,7 @@ def find_wrappers(flat, program):
 
     Tra ve list dict:
       {func_name, wrapper_addr, wrapper_func, clone_addr, adr_offset,
-       prologue_size, real_entry, br_reg, adr_reg}  (real_entry dien o W8.2).
+       prologue_size, real_entry, br_reg, adr_reg}  (real_entry dien o resolve_target).
     """
     listing = program.getListing()
     fm = program.getFunctionManager()
@@ -307,17 +307,17 @@ def find_wrappers(flat, program):
             "clone_addr":    clone_addr,
             "prologue_size": m["prologue_size"],
             "br_reg":        "x%d" % m["br_reg"],
-            "real_entry":    None,     # dien o resolve_target (W8.2)
+            "real_entry":    None,     # dien o resolve_target
             "clone_name":    None,
             "unresolved":    None,
         })
     return wrappers
 
 
-# ============ W8.2 --- resolve_target() ============
+# ============ resolve_target() ============
 
 def resolve_target(flat, program, w):
-    """W8.2 --- Tu wrapper (da decode ADR o W8.1), hoan tat:
+    """Tu wrapper (da decode ADR o find_wrappers), hoan tat:
        real_entry = clone_addr + prologue_size.
 
     Da co clone_addr + prologue_size tu find_wrappers (decode ADR+ADD truc tiep,
@@ -379,7 +379,7 @@ def check_fake_prologue(flat, program, clone_addr):
     return (raw == FAKE_PROLOGUE_BYTES), raw.hex()
 
 
-# ============ W8.3 --- annotate_cfbreak() ============
+# ============ annotate_cfbreak() ============
 
 def _color(flat, program, addr, rgb):
     """To mau nen CodeUnit tai addr.
@@ -403,7 +403,7 @@ def _color(flat, program, addr, rgb):
 
 
 def annotate_cfbreak(flat, program, results):
-    """W8.3 --- Annotate wrapper / fake prologue / clone. KHONG patch bytes.
+    """Annotate wrapper / fake prologue / clone. KHONG patch bytes.
 
     - Wrapper   : plate comment + bookmark (ANALYSIS) + mau do.
     - Fake prol.: plate comment (neu match template) + bookmark + mau xam.
@@ -517,7 +517,7 @@ def annotate_cfbreak(flat, program, results):
 # ============ analyze() / annotate() theo khung deob_strings.py ============
 
 def analyze(flat, program):
-    """DOC: tim wrapper (W8.1) + resolve real_entry (W8.2). Khong ghi gi."""
+    """DOC: tim wrapper + resolve real_entry. Khong ghi gi."""
     wrappers = find_wrappers(flat, program)
     resolved = 0
     for w in wrappers:
@@ -531,7 +531,7 @@ def analyze(flat, program):
     }
 
 
-# ============ W8.4 --- eval_cfbreak() ============
+# ============ eval_cfbreak() ============
 
 def _norm_hex_addr(s):
     """'0x5b8' -> 0x5b8 (int). Chap None."""
@@ -541,7 +541,7 @@ def _norm_hex_addr(s):
 
 
 def eval_cfbreak(corpus_dir, manifest_path, gt_path):
-    """W8.4 --- Harness eval tren toan bo corpus.
+    """Harness eval tren toan bo corpus.
 
     (a) Wrapper detection: TP/FP/FN o muc file (va liet ke muc ham).
         - _bcf  -> expect >=1 wrapper.
@@ -585,7 +585,7 @@ def eval_cfbreak(corpus_dir, manifest_path, gt_path):
 
     sep = "=" * 84
     print(sep)
-    print("[deob_cfbreak] CORPUS EVALUATION --- Tuan 8 W8.4")
+    print("[deob_cfbreak] CORPUS EVALUATION")
     print("  BCF (expect >=1 wrapper):  %d files" % len(bcf_files))
     print("  clean (expect 0 wrapper):  %d files" % len(clean_files))
     print("  _str  (expect 0 wrapper):  %d files" % len(str_files))

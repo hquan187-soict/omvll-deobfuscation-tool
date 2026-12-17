@@ -1,4 +1,4 @@
-/* Tuan C: hard negative cho detector CFF --- code VIET TAY co cau truc giong dispatcher. */
+/* Hard negative cho detector CFF --- code VIET TAY co cau truc giong dispatcher. */
 #include <stdint.h>
 /* (1) may ao bytecode: vong lap + switch theo opcode (dispatcher THAT, hop phap) */
 int vm_run(const uint8_t *code, int n){

@@ -23,7 +23,7 @@ while true; do
   echo "  ${B}q)${N} Thoát"
   printf "  > "; read -r c
   case "$c" in
-    1) run_eval "Module1 giai ma chuoi" "$PY" "$SCRIPTS/w6_eval.py";;
+    1) run_eval "Module1 giai ma chuoi" "$PY" "$EVAL/w6_eval.py";;
     2) run_eval "Detector StringEncoding" "$PY" "$SCRIPTS/detect_omvll.py" corpus --dir . --manifest manifest.json;;
     3) run_eval "Module2 wrapper BCF" "$PY" "$SCRIPTS/deob_cfbreak.py" eval --dir . --manifest manifest.json --gt bcf_ground_truth.json;;
     4) run_eval "Cyclomatic Complexity" "$PY" "$SCRIPTS/cc_eval.py" eval --dir . --manifest manifest.json --gt bcf_ground_truth.json;;

@@ -1,7 +1,7 @@
 import omvll
 from functools import lru_cache
 
-# Tuan 12: combo = StringEncoding + ControlFlowBreaking tren CUNG ham validate_license
+# Combo = StringEncoding + ControlFlowBreaking tren CUNG ham validate_license
 class MyConfig(omvll.ObfuscationConfig):
     def obfuscate_string(self, module, func, string):
         return func.name == "validate_license"

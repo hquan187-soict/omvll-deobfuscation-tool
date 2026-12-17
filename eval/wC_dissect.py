@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# wC_dissect.py --- Tuan C buoc 1: mo xe CFF cua O-MVLL tren binary (disasm + CFG + decompile). Chi DOC.
+# wC_dissect.py --- phan tich CFF cua O-MVLL tren binary (disasm + CFG + decompile). Chi DOC.
 import sys, os
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "tool")); sys.path.insert(0, HERE)
 import deob_strings as D, cc_eval as CC
 so, entry = sys.argv[1], sys.argv[2]
 with D.open_so(so) as flat:

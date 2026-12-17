@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# wC_eval.py --- Tuan C: danh gia deob_cff.
+# wC_eval.py --- danh gia deob_cff.
 #  (1) Khoi phuc: so case, state, canh; CC_clean (binary sach) / CC_fla (Ghidra tho) / CC_recovered / CC_source.
 #  (2) Kiem chung DONG (oracle doc lap): chay ham _fla THAT tren PcodeEmulator voi input cu the (seed co
 #      dinh), ghi chuoi bien trang thai tai dispatcher + case thuc su nhay toi. Do:
@@ -7,11 +7,11 @@
 #        edge_cov   = canh (s_i -> s_i+1) quan sat duoc co trong do thi khoi phuc  / canh quan sat
 #        equiv      = gia tri tra ve ban _fla == ban _clean tren cung input       / so input
 #  (3) Doi chung am: quet MOI ham (>=10 lenh) cua 13 .so khong co CFF -> so dispatcher bao nham (ky vong 0).
-#  Tuan D: them 12 mau to hop co CFF (build/combo: {check_password, log_event, validate_license} x {fla, str+fla,
+#  Bo sung 12 mau to hop co CFF (build/combo: {check_password, log_event, validate_license} x {fla, str+fla,
 #  bcf+fla, str+bcf+fla}); voi mau co BCF, ham phan tich = real code sau deob_cfbreak, ham CHAY = symbol goc
 #  (wrapper). Hanh vi so sanh voi ban clean = (gia tri tra ve, chuoi doi so cua moi printf/puts/strcmp...).
 import sys, os, time, json, random, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "tool")); sys.path.insert(0, HERE)
 import deob_strings as D, deob_cff as C, cc_eval as CC, w10_emu_neon as E
 
 SEED, N_INPUTS, MAX_STEPS = 2026, 40, 20000
@@ -48,7 +48,7 @@ def _cstr(rd, a, lim=256):
 
 def emulate_call(program, func, inp, heads=None, in_D=None, calls=None):
     """Chay ham voi 1 input. Tra (x0 ket qua 32-bit co dau, trace[(state, case_pc)], status).
-    heads: tap diem vao dispatcher (Tuan D: dispatcher co the bi nhan ban); calls: list ghi (callee, doi so chuoi)."""
+    heads: tap diem vao dispatcher (dispatcher co the bi nhan ban); calls: list ghi (callee, doi so chuoi)."""
     import jpype
     from ghidra.pcode.emu import PcodeEmulator
     lang = program.getLanguage(); listing = program.getListing(); fm = program.getFunctionManager()
@@ -186,7 +186,7 @@ def main():
     import glob
     files = [v["so"] for fn in man["functions"] for v in fn["variants"]] + ["build/libvalidate_license_combo.so",
              "build/libhardneg_O2.so"] + \
-            sorted(x for x in glob.glob("build/combo/*.so") if "fla" not in x)   # Tuan D: str/bcf/str+bcf khong CFF
+            sorted(x for x in glob.glob("build/combo/*.so") if "fla" not in x)   # str/bcf/str+bcf khong CFF
     fp_total, nfunc_total, fp_sig = 0, 0, 0
     for so in files:
         with D.open_so(so) as flat:
@@ -220,6 +220,6 @@ def main():
     print("  chu ky DefaultCase-gia tren mau CFF: %d/%d" % (sum(1 for r in ok if r.get("fake_default")), len(rows)))
     print("  tuong duong hanh vi (ret + doi so chuoi cua moi call libc) tong: %d/%d" % (sum(r["equiv"] for r in ok), sum(r["n_in"] for r in ok)))
     print("  runtime tong = %.1fs" % (time.time() - t0)); print("=" * 96)
-    json.dump(rows, open("wC_eval_rows.json", "w"), indent=1)
+    json.dump(rows, open(os.path.join(HERE, "..", "results", "logs", "wC_eval_rows.json"), "w"), indent=1)
 
 if __name__ == "__main__": main()

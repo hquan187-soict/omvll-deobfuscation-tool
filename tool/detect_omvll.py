@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-detect_omvll.py --- Tuan 7'.1 --- O-MVLL StringEncoding presence detector
-Ghidra PyGhidra script (CPython 3).  Dat tai corpus/ghidra_scripts/.
-Chay tu ./corpus/:
-    Corpus mode:   python ghidra_scripts/detect_omvll.py
-    Single file:   python ghidra_scripts/detect_omvll.py path/to.so [func_name]
+detect_omvll.py --- O-MVLL StringEncoding presence detector
+Ghidra PyGhidra script (CPython 3).  Dat tai tool/ (chay tu thu muc corpus/).
+Chay tu thu muc corpus/ cua repo:
+    Corpus mode:   python ../tool/detect_omvll.py
+    Single file:   python ../tool/detect_omvll.py path/to.so [func_name]
 
 === THIET KE ===
 
@@ -478,7 +478,7 @@ def corpus_eval(corpus_dir=None, manifest_path=None):
                     ar["vid"], f["name"]))
 
     # --- Ablation ---
-    print("\n[ABLATION --- bo tung indicator, do anh huong]")
+    print("\n[ABLATION --- bo tung indicator, danh gia tac dong]")
     print("  %-8s  Prec     Rec      F1       TP  FP  FN  TN" % "Drop")
     print("  " + "-" * 62)
     for drop in [None, "I1", "I2", "I3"]:

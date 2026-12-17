@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# w6_eval.py --- Tuan 6' --- ban 2026-11-22: phan loai theo CO CHE (13 neon / 3 scalar), bang chung disasm.
+# w6_eval.py --- ban 2026-11-22: phan loai theo CO CHE (13 neon / 3 scalar), bang chung disasm.
 import sys, os, json, math, time
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "tool")); sys.path.insert(0, HERE)
 import deob_strings as D
 
 CLASS = {
@@ -148,7 +148,7 @@ def main():
     print("\n[annotation coverage]")
     print("   buffer-coverage   = %d/%d = %.1f%%" % (A["buf"],  A["rec"], 100*covb))
     print("   callsite-coverage = %d/%d = %.1f%%" % (A["call"], A["rec"], 100*covc))
-    print("\n[B5 --- resolve_buffer data-flow (Tuan 9)]")
+    print("\n[B5 --- resolve_buffer data-flow]")
     print("   buffer resolve THEM nho B5 = %d chuoi  (0 cung hop le neu khong chung minh duoc)" % A["b5"])
     print("   (buffer-coverage da bao gom B5; so rec co buf_via=B5 = %d)" % A["b5buf"])
     print("\n[baselines & controls]")

@@ -1,0 +1,72 @@
+# run_utc 2026-12-17T03:55:25Z : w6_eval
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+  [check_password_str      ] 0.022s  recovered=2  B5_added=0
+  [log_event_str           ] 0.312s  recovered=6  B5_added=0
+  [validate_license_str    ] 0.278s  recovered=5  B5_added=0
+
+[negative control --- ban _clean, ky vong 0 recovered]
+  [check_password_clean    ] recovered=0 
+  [log_event_clean         ] recovered=0 
+  [classify_number_clean   ] recovered=0 
+  [sum_digits_checksum_clean] recovered=0 
+  [vending_fsm_clean       ] recovered=0 
+  [validate_license_clean  ] recovered=0 
+
+====================================================================================
+[PER-STRING] (16 chuoi)
+  variant                chuoi              class    status   in_BEFORE
+  ------------------------------------------------------------------------
+  check_password_str     "S3cr3t_P@ss_2026" neon     FULL     no       
+  check_password_str     "Access granted\n" neon     FULL     no       
+  check_password_str     "Access denied\n"  scalar   MISS     no       
+  log_event_str          "[DEBUG] "         neon     FULL     no       
+  log_event_str          "[INFO] "          neon     FULL     no       
+  log_event_str          "[WARN] "          neon     FULL     no       
+  log_event_str          "[ERROR] "         neon     FULL     no       
+  log_event_str          "[?] "             neon     FULL     no       
+  log_event_str          "%s%s\n"           neon     FULL     no       
+  validate_license_str   "LIC-"             neon     FULL     no       
+  validate_license_str   "HUST2026"         neon     FULL     no       
+  validate_license_str   "bad prefix\n"     neon     FULL     no       
+  validate_license_str   "too short\n"      neon     PARTIAL  no       
+  validate_license_str   "vendor mismatch\n" scalar   MISS     no       
+  validate_license_str   "checksum fail\n"  scalar   MISS     no       
+  validate_license_str   "license ok\n"     neon     FULL     no       
+
+====================================================================================
+[METRICS --- 2 goc mau so]
+
+[NEON-scope (CHINH, co che = NEON-buried)]  n=13  FULL=12 PARTIAL=1 MISS=0
+   recall_strict  = 12/13 = 92.3%   (Wilson95% [66.7%, 98.6%])
+   recall_lenient = 13/13 = 100.0%
+   precision      = 13/13 = 100.0%   (FP=0)
+   F1_strict      = 0.960   F1_lenient = 1.000
+
+[Conservative (toan bo 16 chuoi GT)]  n=16  FULL=12 PARTIAL=1 MISS=3
+   recall_strict  = 12/16 = 75.0%   (Wilson95% [50.5%, 89.8%])
+   recall_lenient = 13/16 = 81.2%
+   precision      = 13/13 = 100.0%   (FP=0)
+   F1_strict      = 0.857   F1_lenient = 0.897
+
+[annotation coverage]
+   buffer-coverage   = 7/13 = 53.8%
+   callsite-coverage = 6/13 = 46.2%
+
+[B5 --- resolve_buffer data-flow (Tuan 9)]
+   buffer resolve THEM nho B5 = 0 chuoi  (0 cung hop le neu khong chung minh duoc)
+   (buffer-coverage da bao gom B5; so rec co buf_via=B5 = 0)
+
+[baselines & controls]
+   B0 Ghidra tho (chuoi NEON hien trong BEFORE) = 0/13  (ky vong 0)
+   B2 EmulatorHelper = 0/13  (chet CALLOTHER NEON_ushl)
+   FP tren 6 ban clean = 0  (ky vong 0)
+   Runtime tong = 0.618s  (3 str + 6 clean)
+====================================================================================

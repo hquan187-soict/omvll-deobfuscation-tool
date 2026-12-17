@@ -1,17 +1,18 @@
 #!/bin/bash
+REPO="$(cd "$(dirname "$0")/.." && pwd)"   # goc repo (khong phu thuoc vi tri clone)
 set -euo pipefail
 
 # ── Toolchain (from gen_corpus.sh) ──
 NDK="$HOME/Library/Android/android-ndk-r29"
 CLANG="$NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang"
-OMVLL_DIR="$HOME/odeob/omvll"
+OMVLL_DIR="$REPO/omvll"
 OMVLL_PLUGIN="$OMVLL_DIR/omvll-ndk.dylib"
 OMVLL_PYLIB="$OMVLL_DIR/Python-3.10.7/Lib"
 TARGET="aarch64-linux-android24"
 OPT="-O2"
 
 # ── Paths ──
-BASE="$HOME/odeob/corpus"
+BASE="$REPO/corpus"
 SRC="$BASE/src"
 CFG="$BASE/configs"
 BUILD="$BASE/build"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# w10_emu_neon.py --- Tuan 10 (B4): PoC userop NEON cho PcodeEmulator + kiem chung cheo.
+# w10_emu_neon.py --- B4: PoC userop NEON cho PcodeEmulator + kiem chung cheo.
 # - Kiem ke (w10b4_probe_api.log): CALLOTHER DUY NHAT trong 3 ham _str la NEON_ushl
 #   (uzp1/xtn2/eor v/mov v.S[] da co p-code san trong Ghidra 12.1.3).
 # - Ta viet NEON_ushl bang Python, dong goi thanh PcodeUseropLibrary (JPype @JImplements),
@@ -260,7 +260,7 @@ def step_instruction(th, composed):
         else: th.stepPcodeOp()
 
 def emulate_case(program, func, start, inv_bytes, lib, max_steps=MAX_STEPS):
-    """Tuan D --- emu VAO THANG 1 case CFF: nap trang thai bat bien tai dispatcher (inv_bytes: {(space, off): byte}
+    """emu VAO THANG 1 case CFF: nap trang thai bat bien tai dispatcher (inv_bytes: {(space, off): byte}
     tu deob_cff, gom S=state cua case, hang so trong thanh ghi, sp), dat PC = dau case roi chay TU NHIEN
     (S cu the -> dispatcher tu dan sang case ke tiep; call ngoai bo qua, x0=0) toi ret/budget.
     Ly do: duoi CFF re nhanh that thanh csel tren gia tri chuong trinh, emu tu entry (emulate_to) khong lai
@@ -395,6 +395,6 @@ def main():
           % (tg, th_, tg, tfp))
     print("   SWEEP tren 6 ban _clean (doi chung am): so chuoi .bss bi ghi = %d (ky vong 0)" % clean_fp)
     print("=" * 84)
-    with open("w10b4_emu_rows.json", "w") as f: json.dump(rows, f, indent=1, ensure_ascii=False)
+    with open(os.path.join(HERE, "..", "results", "logs", "w10b4_emu_rows.json"), "w") as f: json.dump(rows, f, indent=1, ensure_ascii=False)
 
 if __name__ == "__main__": main()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# detect3.py --- Tuan D --- detector GOP cho ca 3 ky thuat O-MVLL tren 1 file .so:
-#   StringEncoding        : luat Tuan 7 (detect_omvll: I3 AND (I1 OR I2) tren tung ham) + S1
+# detect3.py --- detector GOP cho ca 3 ky thuat O-MVLL tren 1 file .so:
+#   StringEncoding        : luat detect_omvll (I3 AND (I1 OR I2) tren tung ham) + S1
 #   ControlFlowBreaking   : wrapper 8 lenh nhay vao clone (deob_cfbreak.find_wrappers + resolve_target)
 #   ControlFlowFlattening : dispatcher so sanh bien trang thai HANG (deob_cff.analyze: state0 la hang,
 #                           >= 2 case khoi phuc duoc)
@@ -8,7 +8,7 @@
 # tren MOI ham ke ca real code -- vi O-MVLL chay StringEncoding -> CFF -> BCF, ma chuoi va dispatcher
 # nam trong real code chu khong nam trong wrapper.
 # Chi DOC + tao function (khong annotate). Annotate la viec cua deob_main.
-# Chay:  python ghidra_scripts/detect3.py <a.so> [b.so ...] [--json out.json]
+# Chay:  python ../tool/detect3.py <a.so> [b.so ...] [--json out.json]
 import sys, os, json, time, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import detect_omvll as DT

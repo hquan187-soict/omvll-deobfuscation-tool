@@ -1,9 +1,10 @@
+# Demo: giảm rối mã native Android bị làm rối bằng O-MVLL
 
 Bộ launcher chạy bằng cách **bấm đúp** (macOS). Không cần nhớ lệnh.
 
 ## Cách chạy
 - Bấm đúp `demo_menu.command` để có menu chọn công cụ, hoặc bấm đúp trực tiếp file `.command` trong từng thư mục.
-- Khi hỏi đường dẫn: **kéo-thả file vào cửa sổ Terminal** rồi nhấn Enter, hoặc chỉ nhấn Enter để dùng file mẫu mặc định.
+- Khi được hỏi đường dẫn, kéo file vào cửa sổ Terminal rồi nhấn Enter. Bản clone không có sẵn thư mục mẫu mặc định `demo/samples/`. Có thể dùng file `.so` trong `corpus/build/` hoặc file `.c` trong `corpus/src/`.
 - Dùng đuôi `.command` (không phải `.sh`) vì macOS chỉ mở Terminal tự động với `.command` khi bấm đúp.
 
 ## Các công cụ

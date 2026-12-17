@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# deob_strings.py  ---  Tuan 6' (B3+hybrid) --- noi chunk NEON + va scalar-head hybrid
+# deob_strings.py  ---  noi chunk NEON + va scalar-head hybrid
 # plain[i]=cipher[i]^key[i%8]; key 8B LE tai dung tinh tu mov/movk (>2^32, khong hardcode).
 # Chunk tail chuoi dai = halfword-padded (xx00xx00) -> DEINTERLEAVE lay byte chan -> XOR key[0:n].
 # GHEP chunk theo KHOA (O-MVLL gan 1 khoa/chuoi; moi chunk cua 1 chuoi chung khoa).
 # GUARD: chunk deint chi nhan neu co chunk direct CUNG KHOA -> chan false positive.
-# --- TUAN 6' (hybrid) ---  chuoi ngan 4B: head ghi scalar `strb w,[buf]`, tail ghi NEON
+# --- Hybrid ---  chuoi ngan 4B: head ghi scalar `strb w,[buf]`, tail ghi NEON
 #   `stur s,[buf,#1]`. Phase-1b thu head+tail voi RANG BUOC KEP (off=1 co dinh + head cung khoa tail)
 #   -> giai 3 ca MISS ([?] , %s%s, LIC-) MA KHONG noi guard cu (duong moi song song).
 # analyze_strings()=DOC ; annotate()=GHI (gop buffer/call-site, khong patch).
@@ -17,7 +17,7 @@ STRING_FUNCS = {"strcmp","strncmp","strcasecmp","strncasecmp","strstr","strcpy",
 KEY_RE   = re.compile(r'^(movk|movz|mov)\s+([wx]\d+),#(?:0x)?([0-9a-fA-F]+)(?:,\s*LSL\s*#(\d+))?\s*$')
 NEON_LDR = re.compile(r'^ldr\s+([qd])\d')
 NEON_STR = re.compile(r'^str\s+[qds]\d')
-# --- hybrid (Tuan 6') ---
+# --- hybrid ---
 STUR_S   = re.compile(r'^stur\s+s\d+,\[(\w+)(?:,\s*#(?:0x)?1)?\]$')   # chi offset #1
 STRB_RE  = re.compile(r'^strb\s+(w\d+),\[(\w+)\]$')                   # offset 0 = head
 EOR_RE   = re.compile(r'^eor\s+(w\d+),(w\d+),(w\d+)$')
@@ -123,7 +123,7 @@ def decode_blob(cipher, keys, width):
     return out
 
 def collect_scalar_heads(flat, instrs, keys, in_bss):
-    # --- Phase-1b (Tuan 6') hybrid: scalar-head `strb w,[base]` + NEON-tail `stur s,[base,#1]`.
+    # --- Phase-1b hybrid: scalar-head `strb w,[base]` + NEON-tail `stur s,[base,#1]`.
     # RANG BUOC KEP giu precision 100%:
     #   (1) off=1 co dinh cho tail (loai 'Jb; cua LIC- vi no can off=0);
     #   (2) khoa tail = khoa dung head (head = key8[0]^imm phai printable voi CUNG k);
@@ -191,7 +191,7 @@ def collect_scalar_heads(flat, instrs, keys, in_bss):
                           "parts": [text]})
     return heads
 
-# ============ B5 (Tuan 9): resolve buffer=None bang data-flow ============
+# ============ B5: resolve buffer=None bang data-flow ============
 # Dong co: mot so rec co buffer=None vi dia chi .bss dich cua lenh NEON store la
 # REGISTER-INDIRECT: dia chi nam trong register (vd `adr x10,0x9070; stur s0,[x10,#1]`),
 # KHONG phai PARAM ref truc tiep do Ghidra gan len lenh store. Phase-3 heuristic
@@ -294,7 +294,7 @@ def _const_bss_from_varnode(vn, bss_lookup, _depth=0, _seen=None):
                 out |= _const_bss_from_varnode(iv, bss_lookup, _depth + 1, _seen)
 
     elif op == PcodeOp.MULTIEQUAL:
-        # SSA phi node: HOP cac nhanh. Dung CHUNG _seen (Tuan D): ket qua la hop moi hang .bss
+        # SSA phi node: HOP cac nhanh. Dung CHUNG _seen: ket qua la hop moi hang .bss
         # dat toi duoc, nen chung hay rieng cho cung tap; ban copy _seen cu bung no theo cap so nhan
         # tren ham bi CFF (dispatcher tao chuoi phi long nhau) -> treo o check_password str+bcf+fla.
         for iv in ins:
@@ -412,7 +412,7 @@ def analyze_strings(flat, program, func):
         recovered.append({"plain": assembled, "key": k, "blob": head["blob"], "ldr": head["ldr"],
                           "n_chunks": len(cl), "parts": [c["plain"] for c in cl]})
 
-    # --- Phase 1b (Tuan 6'): hybrid scalar-head + NEON stur-tail (duong moi song song) ---
+    # --- Phase 1b: hybrid scalar-head + NEON stur-tail (duong moi song song) ---
     hybrids = collect_scalar_heads(flat, instrs, keys, in_bss)
 
     # --- Phase 3: map buffer (.bss) theo head ldr (best-effort) + call-site ---
@@ -420,7 +420,7 @@ def analyze_strings(flat, program, func):
         la = rec["ldr"]; buf = None
         for ins in instrs:
             if ins.getAddress().getOffset() < la.getOffset(): continue
-            # Tuan 10 (B4 phat hien, w10b4_emu_v3.log): dung o ranh gioi stub. Stub ket thuc bang
+            # B4 (w10b4_emu_v3.log): dung o ranh gioi stub. Stub ket thuc bang
             # `b <shared-store>` (store register-indirect dung chung) -> quet tiep theo DIA CHI se vo
             # nham store cua stub KHAC (3 chuoi log_event gan sai 0x108be0). Qua call/jump/ret -> None.
             ft = ins.getFlowType()
@@ -438,7 +438,7 @@ def analyze_strings(flat, program, func):
     # hybrid da co buf san (dia chi strb head) -> dua vao recovered
     recovered.extend(hybrids)
 
-    # --- Phase 3b (Tuan 9, B5): resolve buffer=None bang data-flow (HighFunction) ---
+    # --- Phase 3b (B5): resolve buffer=None bang data-flow (HighFunction) ---
     # Chi dong toi rec con buffer=None (register-indirect). KHONG dung 12 rec da co buf.
     #
     # Co che (verify p-code D10): dia chi dich cua STORE la PTRSUB(0, .bss_const),

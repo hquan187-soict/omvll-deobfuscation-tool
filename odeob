@@ -9,4 +9,4 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}"
 if [ -z "${JAVA_HOME:-}" ] && [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home)"; fi
 PY="${ODEOB_PYTHON:-$ROOT/venv/bin/python}"
-exec "$PY" "$ROOT/corpus/ghidra_scripts/cli.py" "$@" 2> >(grep -v "^INFO \|^WARN \|^\[open_so\]" >&2)
+exec "$PY" "$ROOT/tool/cli.py" "$@" 2> >(grep -v "^INFO \|^WARN \|^\[open_so\]" >&2)

@@ -2,13 +2,13 @@
   "corpus_version": "1.1",
   "generated_at": "2026-10-21T04:03:29.004133+00:00",
   "updated_at": "2026-11-24T16:15:00+00:00",
-  "scope_note": "Tuan 2: _clean + _str. Tuan 7': +3 _bcf (ControlFlowBreaking). _fla/_combo khai bao o planned_variants, sinh o Tuan 9.",
+  "scope_note": "Manifest gom _clean, _str va 3 mau _bcf. Cac mau _fla va _combo nam trong planned_variants.",
   "toolchain": {
     "ndk": "29.0.14206865",
     "omvll": "1.9.1",
     "target": "aarch64-linux-android24",
     "opt": "-O2",
-    "clang": "NDK r29 clang-21 (ad-hoc signed, Tuan 1)"
+    "clang": "NDK r29 clang-21 (ad-hoc signed)"
   },
   "functions": [
     {
@@ -18,7 +18,7 @@
       "intended_techniques": ["StringEncoding"],
       "ground_truth": {
         "strings": ["S3cr3t_P@ss_2026","Access granted\n","Access denied\n"],
-        "control_flow": {"source_decision_points":1,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":1,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"check_password_clean","so":"build/libcheck_password_clean.so","techniques":[],"sha256":"2b020a9c16145fb155d41268e26bab919cf49bb4bedd11a4667f9c695537e76f","size_bytes":5520},
@@ -33,7 +33,7 @@
       "intended_techniques": ["StringEncoding"],
       "ground_truth": {
         "strings": ["[DEBUG] ","[INFO] ","[WARN] ","[ERROR] ","[?] ","%s%s\n"],
-        "control_flow": {"source_decision_points":5,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":5,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"log_event_clean","so":"build/liblog_event_clean.so","techniques":[],"sha256":"be6972adb2529f6b50e1dc139eecfd62d0f9d86038ca8b78b300f6b38d298348","size_bytes":5416},
@@ -48,7 +48,7 @@
       "intended_techniques": ["ControlFlowBreaking"],
       "ground_truth": {
         "strings": [],
-        "control_flow": {"source_decision_points":4,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":4,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"classify_number_clean","so":"build/libclassify_number_clean.so","techniques":[],"sha256":"cd35288cbda7cf1dcfa3751cacf94c28e640f0486db25597912522cb0282d931","size_bytes":5120},
@@ -63,7 +63,7 @@
       "intended_techniques": ["ControlFlowBreaking"],
       "ground_truth": {
         "strings": [],
-        "control_flow": {"source_decision_points":1,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":1,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"sum_digits_checksum_clean","so":"build/libsum_digits_checksum_clean.so","techniques":[],"sha256":"5d7e8d2cc376a8b4dd5756d473a485590ffdfea3f8e8e5891b07196898a9cf10","size_bytes":5144},
@@ -78,13 +78,13 @@
       "intended_techniques": ["ControlFlowFlattening"],
       "ground_truth": {
         "strings": [],
-        "control_flow": {"source_decision_points":6,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":6,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"vending_fsm_clean","so":"build/libvending_fsm_clean.so","techniques":[],"sha256":"9ff4e31a584757f412625816c51d424bddcfc21e2c53f79efa8fb7cf899cfa72","size_bytes":5208}
       ],
       "planned_variants": [
-        {"id":"vending_fsm_fla","techniques":["ControlFlowFlattening"],"target_week":9}
+        {"id":"vending_fsm_fla","techniques":["ControlFlowFlattening"],"planned_stage":9}
       ]
     },
     {
@@ -94,7 +94,7 @@
       "intended_techniques": ["StringEncoding","ControlFlowBreaking"],
       "ground_truth": {
         "strings": ["LIC-","HUST2026","bad prefix\n","too short\n","vendor mismatch\n","checksum fail\n","license ok\n"],
-        "control_flow": {"source_decision_points":4,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+        "control_flow": {"source_decision_points":4,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf."}
       },
       "variants": [
         {"id":"validate_license_clean","so":"build/libvalidate_license_clean.so","techniques":[],"sha256":"96ce18376d47d92b64e064ce18ede6a8ec83b8b3b2fe39e25ed7e6f1e75f3332","size_bytes":6192},
@@ -102,7 +102,7 @@
         {"id":"validate_license_bcf","so":"build/libvalidate_license_bcf.so","techniques":["ControlFlowBreaking"],"config":"configs/validate_license_bcf.py","sha256":"2ce8be88a505063f41d55f532ba870d3f775db03fe1c73eff514e6df1b5819df","size_bytes":6360}
       ],
       "planned_variants": [
-        {"id":"validate_license_combo","techniques":["StringEncoding","ControlFlowBreaking"],"target_week":9}
+        {"id":"validate_license_combo","techniques":["StringEncoding","ControlFlowBreaking"],"planned_stage":9}
       ]
     }
   ]

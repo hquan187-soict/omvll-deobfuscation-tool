@@ -3,6 +3,7 @@ cd "$(dirname "$0")" || exit 1
 source ./_lib/common.sh
 
 while true; do
+  banner "DEMO GIẢM RỐI MÃ NATIVE O-MVLL TRÊN ANDROID" "Chọn công cụ muốn chạy"
   echo
   echo "  ${B}0)${N} Kiểm tra môi trường"
   echo "  ${B}1)${N} Detector StringEncoding   (file .so có bị mã hóa chuỗi bằng O-MVLL không?)"

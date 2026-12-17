@@ -1,13 +1,44 @@
+# Moi truong
 venv/
 omvll/
 external/
-demo/samples/
-demo/output/
+.github/modernize/
+.DS_Store
+
+# Ghidra, Python, O-MVLL
 *.so_ghidra/
 *.gpr
 *.rep/
 __pycache__/
-.DS_Store
+omvll-logs/
+omvll-tmp/
+corpus/build/ir/
+*.ll
+
+# Demo
+demo/samples/
+demo/output/
+
+# Thu nghiem
+archive/
+ablation/
+samples/
+*.bak*
 freeze_*.tgz
-corpus/omvll-logs/
-corpus/runs_last.txt
+
+# Ket qua
+*.log
+*_rows.json
+demo_logs/
+corpus/runs/
+results/logs/
+results/runs_clone/
+results/w12_freeze.json
+results/runs/*
+!results/runs/20261217T035525Z_*
+!results/runs/20261217T040229Z_*
+
+# Tai lieu
+docs/*
+!docs/SPEC-*.md
+!docs/images/

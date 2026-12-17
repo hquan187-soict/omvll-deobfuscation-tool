@@ -1,0 +1,1418 @@
+[
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.071,
+  "file": "build/libcheck_password_clean.so",
+  "sha256": "2b020a9c16145fb155d41268e26bab919cf49bb4bedd11a4667f9c695537e76f"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "check_password",
+     "addr": "001006a8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.019,
+  "file": "build/libcheck_password_str.so",
+  "sha256": "8e7be94b305b883b13ee60610ec93d3b95b2d51ce7af53822e179c8762854a3f"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "classify_number",
+     "wrapper": "00100610",
+     "real_entry": "001005d8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.01,
+  "file": "build/libclassify_number_bcf.so",
+  "sha256": "e7c65d5345b26b76dbbaaec00b63ddc3947807d7cf0102cb74539bc9cf681bbf"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.003,
+  "file": "build/libclassify_number_clean.so",
+  "sha256": "cd35288cbda7cf1dcfa3751cacf94c28e640f0486db25597912522cb0282d931"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "classify_number",
+     "addr": "001005d0",
+     "dispatcher": "0x1006b4",
+     "dispatcher_copies": 1,
+     "state_reg": "w7",
+     "state0": "0x7ae6462e",
+     "cases": 11,
+     "states": 11,
+     "transitions": 14,
+     "fake_default": true,
+     "cc_recovered": 5
+    }
+   ]
+  },
+  "time_s": 0.09,
+  "file": "build/libclassify_number_fla.so",
+  "sha256": "11cd8d43652d61b9bb6d110567a09adcbebee5f376f9d08b8c102c4a98c13740"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.059,
+  "file": "build/libhardneg_O2.so",
+  "sha256": "41aa3d8d4466280aaa38b874abfccbb880a1fca5f42e1de9c0dc2f92083dfd51"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.059,
+  "file": "build/libhardneg_O3.so",
+  "sha256": "41aa3d8d4466280aaa38b874abfccbb880a1fca5f42e1de9c0dc2f92083dfd51"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.004,
+  "file": "build/liblog_event_clean.so",
+  "sha256": "be6972adb2529f6b50e1dc139eecfd62d0f9d86038ca8b78b300f6b38d298348"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "log_event",
+     "addr": "00100680",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.028,
+  "file": "build/liblog_event_str.so",
+  "sha256": "0b7c1c3ce70f76edf6a89c454780d191163ededfa8b47f50e624359130a2cada"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "sum_digits_checksum",
+     "wrapper": "00100618",
+     "real_entry": "001005e0",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.004,
+  "file": "build/libsum_digits_checksum_bcf.so",
+  "sha256": "579b171c7b1c2f31cac1c3d4eb4f47618bb5cc7f56814b0545ccd976ca7ccf9e"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.003,
+  "file": "build/libsum_digits_checksum_clean.so",
+  "sha256": "5d7e8d2cc376a8b4dd5756d473a485590ffdfea3f8e8e5891b07196898a9cf10"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "sum_digits_checksum",
+     "addr": "001005b8",
+     "dispatcher": "0x10062c",
+     "dispatcher_copies": 1,
+     "state_reg": "w17",
+     "state0": "0x7ae6462e",
+     "cases": 3,
+     "states": 3,
+     "transitions": 3,
+     "fake_default": true,
+     "cc_recovered": 2
+    }
+   ]
+  },
+  "time_s": 0.024,
+  "file": "build/libsum_digits_checksum_fla.so",
+  "sha256": "d3a3d408f6f985a0fed4778153862e08ccd65090f358e5c1c57c95eb682df610"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00100900",
+     "real_entry": "00100728",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.008,
+  "file": "build/libvalidate_license_bcf.so",
+  "sha256": "2ce8be88a505063f41d55f532ba870d3f775db03fe1c73eff514e6df1b5819df"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.009,
+  "file": "build/libvalidate_license_clean.so",
+  "sha256": "96ce18376d47d92b64e064ce18ede6a8ec83b8b3b2fe39e25ed7e6f1e75f3332"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001007a8 (real code cua validate_license)",
+     "addr": "001007a8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00100e38",
+     "real_entry": "001007a8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.015,
+  "file": "build/libvalidate_license_combo.so",
+  "sha256": "12d656b553219cf526267f1b6acea6a7277ee21a3c8a6f1e1695fa4c70de340c"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "00100700",
+     "dispatcher": "0x100798",
+     "dispatcher_copies": 1,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 15,
+     "states": 15,
+     "transitions": 19,
+     "fake_default": true,
+     "cc_recovered": 6
+    }
+   ]
+  },
+  "time_s": 0.13,
+  "file": "build/libvalidate_license_fla.so",
+  "sha256": "4b6265b8036a9072b9723865849e99bf66b545af3f7a9ecc7956eb4e7613ed19"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "00100768",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.016,
+  "file": "build/libvalidate_license_str.so",
+  "sha256": "384b1417e050ea780623c35722f786b6cd3fe2f6947a7cf6808b4544ccfa5cbb"
+ },
+ {
+  "verdict": "CLEAN",
+  "techniques_found": [],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.005,
+  "file": "build/libvending_fsm_clean.so",
+  "sha256": "9ff4e31a584757f412625816c51d424bddcfc21e2c53f79efa8fb7cf899cfa72"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "vending_fsm",
+     "addr": "001005d0",
+     "dispatcher": "0x10069c",
+     "dispatcher_copies": 1,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 11,
+     "states": 12,
+     "transitions": 18,
+     "fake_default": true,
+     "cc_recovered": 9
+    }
+   ]
+  },
+  "time_s": 0.097,
+  "file": "build/libvending_fsm_fla.so",
+  "sha256": "6a6281052a55995dd976e1c433cf1037f16d8b9958d45fb68e7837b3652e9e96"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "check_password",
+     "wrapper": "001006d0",
+     "real_entry": "00100688",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.004,
+  "file": "build/combo/libcheck_password__bcf.so",
+  "sha256": "503f843e920fae86a1f183ca85bdf81ddc0e672c91595c15f2485d82b3ef9979"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "check_password",
+     "wrapper": "001007dc",
+     "real_entry": "001006a0",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_001006a0 (real code cua check_password)",
+     "addr": "001006a0",
+     "dispatcher": "0x100714",
+     "dispatcher_copies": 4,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 4,
+     "states": 4,
+     "transitions": 4,
+     "fake_default": true,
+     "cc_recovered": 2
+    }
+   ]
+  },
+  "time_s": 0.036,
+  "file": "build/combo/libcheck_password__bcf_fla.so",
+  "sha256": "69e83c4afa044192fe227b4548cb94a70556cab50a34db6eb0915f6c370bc620"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "check_password",
+     "addr": "00100660",
+     "dispatcher": "0x1006d4",
+     "dispatcher_copies": 4,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 4,
+     "states": 4,
+     "transitions": 4,
+     "fake_default": true,
+     "cc_recovered": 2
+    }
+   ]
+  },
+  "time_s": 0.035,
+  "file": "build/combo/libcheck_password__fla.so",
+  "sha256": "63dd4f32911a5edb645556f5ea8a438af094afa88713639185628207f9b17cdd"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "check_password",
+     "addr": "001006a8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.008,
+  "file": "build/combo/libcheck_password__str.so",
+  "sha256": "8e7be94b305b883b13ee60610ec93d3b95b2d51ce7af53822e179c8762854a3f"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001006e8 (real code cua check_password)",
+     "addr": "001006e8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "check_password",
+     "wrapper": "0010091c",
+     "real_entry": "001006e8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.007,
+  "file": "build/combo/libcheck_password__str_bcf.so",
+  "sha256": "b407c843ac955abf016ab2cc4d3472b8f690d2fce499592d9121abe86c740752"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001006f8 (real code cua check_password)",
+     "addr": "001006f8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "check_password",
+     "wrapper": "00100bcc",
+     "real_entry": "001006f8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_001006f8 (real code cua check_password)",
+     "addr": "001006f8",
+     "dispatcher": "0x1007dc",
+     "dispatcher_copies": 5,
+     "state_reg": "w8",
+     "state0": "0x64f461c7",
+     "cases": 10,
+     "states": 10,
+     "transitions": 13,
+     "fake_default": true,
+     "cc_recovered": 5
+    }
+   ]
+  },
+  "time_s": 0.143,
+  "file": "build/combo/libcheck_password__str_bcf_fla.so",
+  "sha256": "106be44331f1ee797534b35982565f8c3b1d1f6c814ed06f8eeb1cffd2b0a0ea"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "check_password",
+     "addr": "001006b8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "check_password",
+     "addr": "001006b8",
+     "dispatcher": "0x10079c",
+     "dispatcher_copies": 5,
+     "state_reg": "w8",
+     "state0": "0x64f461c7",
+     "cases": 10,
+     "states": 10,
+     "transitions": 13,
+     "fake_default": true,
+     "cc_recovered": 5
+    }
+   ]
+  },
+  "time_s": 0.144,
+  "file": "build/combo/libcheck_password__str_fla.so",
+  "sha256": "b4a04a3cf13244a0254deb6f03015e9e2da4c9d862fef5b731442bedc8de22a9"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "log_event",
+     "wrapper": "00100684",
+     "real_entry": "00100648",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.003,
+  "file": "build/combo/liblog_event__bcf.so",
+  "sha256": "47c8fc7e735b4adcb9195975f0fe9c68d5e3d3a3b748b1d753db6e948d5dea18"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "log_event",
+     "wrapper": "0010087c",
+     "real_entry": "00100660",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_00100660 (real code cua log_event)",
+     "addr": "00100660",
+     "dispatcher": "0x10073c",
+     "dispatcher_copies": 1,
+     "state_reg": "w24",
+     "state0": "0x7ae6462e",
+     "cases": 6,
+     "states": 6,
+     "transitions": 9,
+     "fake_default": true,
+     "cc_recovered": 5
+    }
+   ]
+  },
+  "time_s": 0.055,
+  "file": "build/combo/liblog_event__bcf_fla.so",
+  "sha256": "2183861cf7a8a5fea4a90171e12725f7778b38c7d1a0ecb07251c9acba6fe5e0"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "log_event",
+     "addr": "00100620",
+     "dispatcher": "0x1006fc",
+     "dispatcher_copies": 1,
+     "state_reg": "w24",
+     "state0": "0x7ae6462e",
+     "cases": 6,
+     "states": 6,
+     "transitions": 9,
+     "fake_default": true,
+     "cc_recovered": 5
+    }
+   ]
+  },
+  "time_s": 0.052,
+  "file": "build/combo/liblog_event__fla.so",
+  "sha256": "16f61e1315c4340e8f3cc774347d7205cc06f630b62288899336c48d19516672"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "log_event",
+     "addr": "00100680",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.031,
+  "file": "build/combo/liblog_event__str.so",
+  "sha256": "0b7c1c3ce70f76edf6a89c454780d191163ededfa8b47f50e624359130a2cada"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001006c0 (real code cua log_event)",
+     "addr": "001006c0",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "log_event",
+     "wrapper": "001009e4",
+     "real_entry": "001006c0",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.029,
+  "file": "build/combo/liblog_event__str_bcf.so",
+  "sha256": "d1ae95f7ee9b5a15ad0915f4825f44d1f4cc7e5bf2ce613df1459c18fb544b2d"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001006e8 (real code cua log_event)",
+     "addr": "001006e8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "log_event",
+     "wrapper": "00100db4",
+     "real_entry": "001006e8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_001006e8 (real code cua log_event)",
+     "addr": "001006e8",
+     "dispatcher": "0x10083c",
+     "dispatcher_copies": 1,
+     "state_reg": "w24",
+     "state0": "0x760d03f6",
+     "cases": 18,
+     "states": 18,
+     "transitions": 27,
+     "fake_default": true,
+     "cc_recovered": 11
+    }
+   ]
+  },
+  "time_s": 0.179,
+  "file": "build/combo/liblog_event__str_bcf_fla.so",
+  "sha256": "1869277ef53714213f413b8d310855d636391c9701b33e13936c628c26867838"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "log_event",
+     "addr": "001006a8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "log_event",
+     "addr": "001006a8",
+     "dispatcher": "0x1007fc",
+     "dispatcher_copies": 1,
+     "state_reg": "w24",
+     "state0": "0x760d03f6",
+     "cases": 18,
+     "states": 18,
+     "transitions": 27,
+     "fake_default": true,
+     "cc_recovered": 11
+    }
+   ]
+  },
+  "time_s": 0.177,
+  "file": "build/combo/liblog_event__str_fla.so",
+  "sha256": "59cf0e437819cf1cdbea07d0885fe0416a440932caf4f50c82197bb8dc508da0"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking",
+  "techniques_found": [
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00100900",
+     "real_entry": "00100728",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.008,
+  "file": "build/combo/libvalidate_license__bcf.so",
+  "sha256": "2ce8be88a505063f41d55f532ba870d3f775db03fe1c73eff514e6df1b5819df"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00100bbc",
+     "real_entry": "00100740",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_00100740 (real code cua validate_license)",
+     "addr": "00100740",
+     "dispatcher": "0x1007d8",
+     "dispatcher_copies": 1,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 15,
+     "states": 15,
+     "transitions": 19,
+     "fake_default": true,
+     "cc_recovered": 6
+    }
+   ]
+  },
+  "time_s": 0.129,
+  "file": "build/combo/libvalidate_license__bcf_fla.so",
+  "sha256": "2a101f2ce3854d04923a877b6790a1934022c61be2c865d1665a1d2c1b03f7e1"
+ },
+ {
+  "verdict": "O-MVLL: ControlFlowFlattening",
+  "techniques_found": [
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": false,
+   "S1": [],
+   "functions": [],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "00100700",
+     "dispatcher": "0x100798",
+     "dispatcher_copies": 1,
+     "state_reg": "w8",
+     "state0": "0x7ae6462e",
+     "cases": 15,
+     "states": 15,
+     "transitions": 19,
+     "fake_default": true,
+     "cc_recovered": 6
+    }
+   ]
+  },
+  "time_s": 0.145,
+  "file": "build/combo/libvalidate_license__fla.so",
+  "sha256": "4b6265b8036a9072b9723865849e99bf66b545af3f7a9ecc7956eb4e7613ed19"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding",
+  "techniques_found": [
+   "StringEncoding"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "00100768",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.014,
+  "file": "build/combo/libvalidate_license__str.so",
+  "sha256": "384b1417e050ea780623c35722f786b6cd3fe2f6947a7cf6808b4544ccfa5cbb"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001007a8 (real code cua validate_license)",
+     "addr": "001007a8",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00100e38",
+     "real_entry": "001007a8",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": false,
+   "functions": []
+  },
+  "time_s": 0.013,
+  "file": "build/combo/libvalidate_license__str_bcf.so",
+  "sha256": "12d656b553219cf526267f1b6acea6a7277ee21a3c8a6f1e1695fa4c70de340c"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001007e0 (real code cua validate_license)",
+     "addr": "001007e0",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00101378",
+     "real_entry": "001007e0",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_001007e0 (real code cua validate_license)",
+     "addr": "001007e0",
+     "dispatcher": "0x1008f4",
+     "dispatcher_copies": 4,
+     "state_reg": "w8",
+     "state0": "0xd29376d0",
+     "cases": 29,
+     "states": 29,
+     "transitions": 40,
+     "fake_default": true,
+     "cc_recovered": 13
+    }
+   ]
+  },
+  "time_s": 0.478,
+  "file": "build/combo/libvalidate_license__str_bcf_fla.so",
+  "sha256": "c20597c4d0b72f2a41e87808320972567d6f0214dd90776a4de3f61a86533642"
+ },
+ {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "001007a0",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": false,
+   "wrappers": []
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "validate_license",
+     "addr": "001007a0",
+     "dispatcher": "0x1008b4",
+     "dispatcher_copies": 4,
+     "state_reg": "w8",
+     "state0": "0xd29376d0",
+     "cases": 29,
+     "states": 29,
+     "transitions": 40,
+     "fake_default": true,
+     "cc_recovered": 13
+    }
+   ]
+  },
+  "time_s": 0.477,
+  "file": "build/combo/libvalidate_license__str_fla.so",
+  "sha256": "0059cddfb768406899eb3992d8a11388a6ca8deccf90f749ca9df21fe3598ea3"
+ }
+]

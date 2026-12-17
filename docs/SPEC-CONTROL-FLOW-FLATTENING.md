@@ -1,6 +1,6 @@
 # SPEC: O-MVLL ControlFlowFlattening (v1.9.1, arm64, NDK r29 -O2)
 
-Cập nhật: 2026-12-17 (Tuần C). Trạng thái: **ĐÃ VERIFY trên binary 4 hàm** (`wC_dissect_*_fla.log`),
+Cập nhật: 2026-12-17. Trạng thái: **ĐÃ VERIFY trên binary 4 hàm** (`wC_dissect_*_fla.log`),
 đối chiếu với `OMVLL-SOURCE-FINDINGS.md §5.3`.
 
 ## 1. Cấu trúc sinh ra (quan sát trên `libvending_fsm_fla.so`)

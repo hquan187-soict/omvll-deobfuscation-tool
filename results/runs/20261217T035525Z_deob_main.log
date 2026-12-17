@@ -1,0 +1,477 @@
+# run_utc 2026-12-17T03:57:05Z : deob_main --eval
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+====================================================================================================
+[deob_main --eval] run_utc=2026-12-17T03:57:05Z  n=33 .so (bo 4 ban trung sha256: check_password__str=check_password_str, log_event__str=log_event_str, validate_license__bcf=validate_license_bcf, validate_license__str=validate_license_str)
+====================================================================================================
+
+### check_password_clean (build/libcheck_password_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['check_password']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.04s
+
+### check_password_str (build/libcheck_password_str.so) GT=str
+    [1] detect: O-MVLL: StringEncoding
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4c] sweep-emu check_password: {'confirmed': 2, 'added': 1}
+    [4] strings on ['check_password']:
+        "S3cr3t_P@ss_2026"  buf=00108b20 (call:B4)  call=strcmp(00100748)  B4=AGREE
+        "Access granted\n"  buf=00108b40 (call:B4)  call=printf(001008c8)  B4=AGREE
+        "Access denied\n"  buf=00108b54 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding wrappers=0/0 cff=0 strings=3 buf=3/3 time=0.22s
+
+### log_event_clean (build/liblog_event_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['log_event']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.01s
+
+### log_event_str (build/liblog_event_str.so) GT=str
+    [1] detect: O-MVLL: StringEncoding
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4c] sweep-emu log_event: {'confirmed': 6}
+    [4] strings on ['log_event']:
+        "[INFO] "  buf=00108be0 (B4-emu/call:B4)  call=printf(001009a0)  B4=TEXT-AGREE/B4-BUF@00108be0
+        "[ERROR] "  buf=00108c00 (B4-emu/call:B4)  call=printf(001009a0)  B4=TEXT-AGREE/B4-BUF@00108c00
+        "[DEBUG] "  buf=00108bd0 (B4-emu/call:B4)  call=printf(001009a0)  B4=TEXT-AGREE/B4-BUF@00108bd0
+        "[WARN] "  buf=00108bf0 (B4-emu/call:B4)  call=printf(001009a0)  B4=TEXT-AGREE/B4-BUF@00108bf0
+        "[?] "  buf=00108c0c (call:B4)  call=printf(001009a0)  B4=AGREE
+        "%s%s\n"  buf=00108c14 (call:B4)  call=printf(001009a0)  B4=AGREE
+    [SUMMARY] detect=O-MVLL: StringEncoding wrappers=0/0 cff=0 strings=6 buf=6/6 time=0.60s
+
+### classify_number_clean (build/libclassify_number_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['classify_number']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.00s
+
+### classify_number_bcf (build/libclassify_number_bcf.so) GT=bcf
+    [1] detect: O-MVLL: ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  classify_number->001005d8
+    [4] strings on ['FUN_001005d8']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking wrappers=1/1 cff=0 strings=0 buf=0/0 time=0.02s
+
+### sum_digits_checksum_clean (build/libsum_digits_checksum_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['sum_digits_checksum']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.00s
+
+### sum_digits_checksum_bcf (build/libsum_digits_checksum_bcf.so) GT=bcf
+    [1] detect: O-MVLL: ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  sum_digits_checksum->001005e0
+    [4] strings on ['FUN_001005e0']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking wrappers=1/1 cff=0 strings=0 buf=0/0 time=0.00s
+
+### vending_fsm_clean (build/libvending_fsm_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['vending_fsm']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.00s
+
+### validate_license_clean (build/libvalidate_license_clean.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['validate_license']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.01s
+
+### validate_license_str (build/libvalidate_license_str.so) GT=str
+    [1] detect: O-MVLL: StringEncoding
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4c] sweep-emu validate_license: {'confirmed': 5, 'added': 2}
+    [4] strings on ['validate_license']:
+        "bad prefix\n"  buf=00109078 (B4-emu/call:B4)  call=printf(00100de4)  B4=TEXT-AGREE/B4-BUF@00109078
+        "HUST2026"  buf=00109098 (call:B4)  call=strstr(00100994)  B4=AGREE
+        "too short\n"  buf=00109088 (B4-emu/call:B4)  call=printf(00100de4)  B4=EMU-EXTENDS
+        "license ok\n"  buf=001090d8 (B4-emu/call:B4)  call=printf(00100de4)  B4=TEXT-AGREE/B4-BUF@001090d8
+        "LIC-"  buf=00109070 (call:B4)  call=strncmp(001007f8)  B4=AGREE
+        "vendor mismatch\n"  buf=001090b0 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+        "checksum fail\n"  buf=001090c4 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding wrappers=0/0 cff=0 strings=7 buf=7/7 time=4.00s
+
+### validate_license_bcf (build/libvalidate_license_bcf.so) GT=bcf
+    [1] detect: O-MVLL: ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  validate_license->00100728
+    [4] strings on ['FUN_00100728']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking wrappers=1/1 cff=0 strings=0 buf=0/0 time=0.01s
+
+### vending_fsm_fla (build/libvending_fsm_fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF vending_fsm: dispatcher@0x10069c (1 ban sao) state=w8 cases=11 fake_default=True CC_rec=9
+    [4] strings on ['vending_fsm']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.10s
+
+### classify_number_fla (build/libclassify_number_fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF classify_number: dispatcher@0x1006b4 (1 ban sao) state=w7 cases=11 fake_default=True CC_rec=5
+    [4] strings on ['classify_number']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.09s
+
+### sum_digits_checksum_fla (build/libsum_digits_checksum_fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF sum_digits_checksum: dispatcher@0x10062c (1 ban sao) state=w17 cases=3 fake_default=True CC_rec=2
+    [4] strings on ['sum_digits_checksum']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.03s
+
+### check_password__bcf (build/combo/libcheck_password__bcf.so) GT=bcf
+    [1] detect: O-MVLL: ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  check_password->00100688
+    [4] strings on ['FUN_00100688']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking wrappers=1/1 cff=0 strings=0 buf=0/0 time=0.00s
+
+### check_password__bcf_fla (build/combo/libcheck_password__bcf_fla.so) GT=bcf+fla
+    [1] detect: O-MVLL: ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  check_password->001006a0
+    [3b] CFF FUN_001006a0: dispatcher@0x100714 (4 ban sao) state=w8 cases=4 fake_default=True CC_rec=2
+    [4] strings on ['FUN_001006a0']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=0 buf=0/0 time=0.04s
+
+### check_password__fla (build/combo/libcheck_password__fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF check_password: dispatcher@0x1006d4 (4 ban sao) state=w8 cases=4 fake_default=True CC_rec=2
+    [4] strings on ['check_password']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.04s
+
+### check_password__str_bcf (build/combo/libcheck_password__str_bcf.so) GT=str+bcf
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  check_password->001006e8
+    [4c] sweep-emu FUN_001006e8: {'confirmed': 2, 'added': 1}
+    [4] strings on ['FUN_001006e8']:
+        "S3cr3t_P@ss_2026"  buf=00108b80 (call:B4)  call=strcmp(00100788)  B4=AGREE
+        "Access granted\n"  buf=00108ba0 (call:B4)  call=printf(00100908)  B4=AGREE
+        "Access denied\n"  buf=00108bb4 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking wrappers=1/1 cff=0 strings=3 buf=3/3 time=0.08s
+
+### check_password__str_bcf_fla (build/combo/libcheck_password__str_bcf_fla.so) GT=str+bcf+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  check_password->001006f8
+    [3b] CFF FUN_001006f8: dispatcher@0x1007dc (5 ban sao) state=w8 cases=10 fake_default=True CC_rec=5
+    [4b] CFF-emu FUN_001006f8: {'confirmed': 1, 'added': 2, 'callsite_added': 2}
+    [4] strings on ['FUN_001006f8']:
+        "S3cr3t_P@ss_2026"  buf=00108e30 (B4-emu/call:B4)  call=strcmp(00100b2c)  B4=TEXT-AGREE/B4-BUF@00108e30
+        "Access granted\n"  buf=00108e50 (CFF-emu/CFF-emu/call:B4)  call=printf(00100900)  B4=-
+        "Access denied\n"  buf=00108e64 (CFF-emu/CFF-emu/call:B4)  call=printf(00100b68)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=3 buf=3/3 time=0.52s
+
+### check_password__str_fla (build/combo/libcheck_password__str_fla.so) GT=str+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF check_password: dispatcher@0x10079c (5 ban sao) state=w8 cases=10 fake_default=True CC_rec=5
+    [4b] CFF-emu check_password: {'confirmed': 1, 'added': 2, 'callsite_added': 2}
+    [4] strings on ['check_password']:
+        "S3cr3t_P@ss_2026"  buf=00108dd0 (B4-emu/call:B4)  call=strcmp(00100aec)  B4=TEXT-AGREE/B4-BUF@00108dd0
+        "Access granted\n"  buf=00108df0 (CFF-emu/CFF-emu/call:B4)  call=printf(001008c0)  B4=-
+        "Access denied\n"  buf=00108e04 (CFF-emu/CFF-emu/call:B4)  call=printf(00100b28)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowFlattening wrappers=0/0 cff=1 strings=3 buf=3/3 time=0.52s
+
+### log_event__bcf (build/combo/liblog_event__bcf.so) GT=bcf
+    [1] detect: O-MVLL: ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  log_event->00100648
+    [4] strings on ['FUN_00100648']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking wrappers=1/1 cff=0 strings=0 buf=0/0 time=0.00s
+
+### log_event__bcf_fla (build/combo/liblog_event__bcf_fla.so) GT=bcf+fla
+    [1] detect: O-MVLL: ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  log_event->00100660
+    [3b] CFF FUN_00100660: dispatcher@0x10073c (1 ban sao) state=w24 cases=6 fake_default=True CC_rec=5
+    [4] strings on ['FUN_00100660']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=0 buf=0/0 time=0.05s
+
+### log_event__fla (build/combo/liblog_event__fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF log_event: dispatcher@0x1006fc (1 ban sao) state=w24 cases=6 fake_default=True CC_rec=5
+    [4] strings on ['log_event']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.06s
+
+### log_event__str_bcf (build/combo/liblog_event__str_bcf.so) GT=str+bcf
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  log_event->001006c0
+    [4c] sweep-emu FUN_001006c0: {'confirmed': 6}
+    [4] strings on ['FUN_001006c0']:
+        "[INFO] "  buf=00108c40 (B4-emu/call:B4)  call=printf(001009e0)  B4=TEXT-AGREE/B4-BUF@00108c40
+        "[ERROR] "  buf=00108c60 (B4-emu/call:B4)  call=printf(001009e0)  B4=TEXT-AGREE/B4-BUF@00108c60
+        "[DEBUG] "  buf=00108c30 (B4-emu/call:B4)  call=printf(001009e0)  B4=TEXT-AGREE/B4-BUF@00108c30
+        "[WARN] "  buf=00108c50 (B4-emu/call:B4)  call=printf(001009e0)  B4=TEXT-AGREE/B4-BUF@00108c50
+        "[?] "  buf=00108c6c (call:B4)  call=printf(001009e0)  B4=AGREE
+        "%s%s\n"  buf=00108c74 (call:B4)  call=printf(001009e0)  B4=AGREE
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking wrappers=1/1 cff=0 strings=6 buf=6/6 time=0.44s
+
+### log_event__str_bcf_fla (build/combo/liblog_event__str_bcf_fla.so) GT=str+bcf+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  log_event->001006e8
+    [3b] CFF FUN_001006e8: dispatcher@0x10083c (1 ban sao) state=w24 cases=18 fake_default=True CC_rec=11
+    [4b] CFF-emu FUN_001006e8: {'confirmed': 1, 'buf_added': 2, 'added': 3, 'callsite_added': 5}
+    [4] strings on ['FUN_001006e8']:
+        "[DEBUG] "  buf=00109000 (B4-emu/call:B4)  call=printf(00100db0)  B4=TEXT-AGREE/B4-BUF@00109000
+        "[WARN] "  buf=00109020 (CFF-emu/call:B4)  call=printf(00100db0)  B4=NOT-FOUND
+        "[INFO] "  buf=00109010 (CFF-emu/call:B4)  call=printf(00100db0)  B4=NOT-FOUND
+        "[ERROR] "  buf=0010902c (CFF-emu/CFF-emu/call:B4)  call=printf(00100db0)  B4=-
+        "[?] "  buf=00109038 (CFF-emu/CFF-emu/call:B4)  call=printf(00100db0)  B4=-
+        "%s%s\n"  buf=00109040 (CFF-emu/CFF-emu/call:B4)  call=printf(00100db0)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=6 buf=6/6 time=0.69s
+
+### log_event__str_fla (build/combo/liblog_event__str_fla.so) GT=str+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF log_event: dispatcher@0x1007fc (1 ban sao) state=w24 cases=18 fake_default=True CC_rec=11
+    [4b] CFF-emu log_event: {'confirmed': 1, 'buf_added': 2, 'added': 3, 'callsite_added': 5}
+    [4] strings on ['log_event']:
+        "[DEBUG] "  buf=00108fa0 (B4-emu/call:B4)  call=printf(00100d70)  B4=TEXT-AGREE/B4-BUF@00108fa0
+        "[WARN] "  buf=00108fc0 (CFF-emu/call:B4)  call=printf(00100d70)  B4=NOT-FOUND
+        "[INFO] "  buf=00108fb0 (CFF-emu/call:B4)  call=printf(00100d70)  B4=NOT-FOUND
+        "[ERROR] "  buf=00108fcc (CFF-emu/CFF-emu/call:B4)  call=printf(00100d70)  B4=-
+        "[?] "  buf=00108fd8 (CFF-emu/CFF-emu/call:B4)  call=printf(00100d70)  B4=-
+        "%s%s\n"  buf=00108fe0 (CFF-emu/CFF-emu/call:B4)  call=printf(00100d70)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowFlattening wrappers=0/0 cff=1 strings=6 buf=6/6 time=0.68s
+
+### validate_license__bcf_fla (build/combo/libvalidate_license__bcf_fla.so) GT=bcf+fla
+    [1] detect: O-MVLL: ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  validate_license->00100740
+    [3b] CFF FUN_00100740: dispatcher@0x1007d8 (1 ban sao) state=w8 cases=15 fake_default=True CC_rec=6
+    [4] strings on ['FUN_00100740']:
+    [SUMMARY] detect=O-MVLL: ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=0 buf=0/0 time=0.14s
+
+### validate_license__fla (build/combo/libvalidate_license__fla.so) GT=fla
+    [1] detect: O-MVLL: ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF validate_license: dispatcher@0x100798 (1 ban sao) state=w8 cases=15 fake_default=True CC_rec=6
+    [4] strings on ['validate_license']:
+    [SUMMARY] detect=O-MVLL: ControlFlowFlattening wrappers=0/0 cff=1 strings=0 buf=0/0 time=0.14s
+
+### validate_license__str_bcf (build/combo/libvalidate_license__str_bcf.so) GT=str+bcf
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking
+    [2] cfbreak: wrappers=1 resolved=1  validate_license->001007a8
+    [4c] sweep-emu FUN_001007a8: {'confirmed': 5, 'added': 2}
+    [4] strings on ['FUN_001007a8']:
+        "bad prefix\n"  buf=001090d8 (B4-emu/call:B4)  call=printf(00100e24)  B4=TEXT-AGREE/B4-BUF@001090d8
+        "HUST2026"  buf=001090f8 (call:B4)  call=strstr(001009d4)  B4=AGREE
+        "too short\n"  buf=001090e8 (B4-emu/call:B4)  call=printf(00100e24)  B4=EMU-EXTENDS
+        "license ok\n"  buf=00109138 (B4-emu/call:B4)  call=printf(00100e24)  B4=TEXT-AGREE/B4-BUF@00109138
+        "LIC-"  buf=001090d0 (call:B4)  call=strncmp(00100838)  B4=AGREE
+        "vendor mismatch\n"  buf=00109110 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+        "checksum fail\n"  buf=00109124 (sweep-emu/sweep-emu)  call=-(-)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking wrappers=1/1 cff=0 strings=7 buf=7/7 time=3.80s
+
+### validate_license__str_bcf_fla (build/combo/libvalidate_license__str_bcf_fla.so) GT=str+bcf+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening
+    [2] cfbreak: wrappers=1 resolved=1  validate_license->001007e0
+    [3b] CFF FUN_001007e0: dispatcher@0x1008f4 (4 ban sao) state=w8 cases=29 fake_default=True CC_rec=13
+    [4b] CFF-emu FUN_001007e0: {'buf_added': 4, 'added': 3, 'callsite_added': 5}
+    [4] strings on ['FUN_001007e0']:
+        "bad prefix\n"  buf=00109618 (CFF-emu/call:B4)  call=printf(001011a4)  B4=NOT-FOUND
+        "too short\n"  buf=00109628 (CFF-emu/CFF-emu/call:B4)  call=printf(001009bc)  B4=NOT-FOUND
+        "HUST2026"  buf=00109638 (CFF-emu)  call=-(-)  B4=NOT-FOUND
+        "license ok\n"  buf=00109678 (CFF-emu/call:B4)  call=printf(001012e8)  B4=NOT-FOUND
+        "LIC-"  buf=00109610 (CFF-emu/CFF-emu)  call=-(-)  B4=-
+        "vendor mismatch\n"  buf=00109650 (CFF-emu/CFF-emu/call:B4)  call=printf(00100c54)  B4=-
+        "checksum fail\n"  buf=00109664 (CFF-emu/CFF-emu/call:B4)  call=printf(00101078)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=7 buf=7/7 time=1.27s
+
+### validate_license__str_fla (build/combo/libvalidate_license__str_fla.so) GT=str+fla
+    [1] detect: O-MVLL: StringEncoding + ControlFlowFlattening
+    [2] cfbreak: wrappers=0 resolved=0  
+    [3b] CFF validate_license: dispatcher@0x1008b4 (4 ban sao) state=w8 cases=29 fake_default=True CC_rec=13
+    [4b] CFF-emu validate_license: {'buf_added': 4, 'added': 3, 'callsite_added': 5}
+    [4] strings on ['validate_license']:
+        "bad prefix\n"  buf=001095b8 (CFF-emu/call:B4)  call=printf(00101164)  B4=NOT-FOUND
+        "too short\n"  buf=001095c8 (CFF-emu/CFF-emu/call:B4)  call=printf(0010097c)  B4=NOT-FOUND
+        "HUST2026"  buf=001095d8 (CFF-emu)  call=-(-)  B4=NOT-FOUND
+        "license ok\n"  buf=00109618 (CFF-emu/call:B4)  call=printf(001012a8)  B4=NOT-FOUND
+        "LIC-"  buf=001095b0 (CFF-emu/CFF-emu)  call=-(-)  B4=-
+        "vendor mismatch\n"  buf=001095f0 (CFF-emu/CFF-emu/call:B4)  call=printf(00100c14)  B4=-
+        "checksum fail\n"  buf=00109604 (CFF-emu/CFF-emu/call:B4)  call=printf(00101038)  B4=-
+    [SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowFlattening wrappers=0/0 cff=1 strings=7 buf=7/7 time=1.28s
+
+### hardneg_O2 (build/libhardneg_O2.so) GT=clean
+    [1] detect: CLEAN
+    [2] cfbreak: wrappers=0 resolved=0  
+    [4] strings on ['vm_run']:
+    [SUMMARY] detect=CLEAN wrappers=0/0 cff=0 strings=0 buf=0/0 time=0.06s
+
+====================================================================================================
+[BANG 1] tung file (n = 33)
+  file                           GT           detect       ok  wrap    cff    chuoi     FP   buf   t(s)  
+  check_password_clean           clean        clean        Y   0/0     -      -         0    -     0.04  
+  check_password_str             str          str          Y   0/0     -      3/3       0    3/3   0.22  
+  log_event_clean                clean        clean        Y   0/0     -      -         0    -     0.01  
+  log_event_str                  str          str          Y   0/0     -      6/6       0    6/6   0.60  
+  classify_number_clean          clean        clean        Y   0/0     -      -         0    -     0.00  
+  classify_number_bcf            bcf          bcf          Y   1/1     -      -         0    -     0.02  
+  sum_digits_checksum_clean      clean        clean        Y   0/0     -      -         0    -     0.00  
+  sum_digits_checksum_bcf        bcf          bcf          Y   1/1     -      -         0    -     0.00  
+  vending_fsm_clean              clean        clean        Y   0/0     -      -         0    -     0.00  
+  validate_license_clean         clean        clean        Y   0/0     -      -         0    -     0.01  
+  validate_license_str           str          str          Y   0/0     -      7/7       0    7/7   4.00  
+  validate_license_bcf           bcf          bcf          Y   1/1     -      -         0    -     0.01  
+  vending_fsm_fla                fla          fla          Y   0/0     11     -         0    -     0.10  
+  classify_number_fla            fla          fla          Y   0/0     11     -         0    -     0.09  
+  sum_digits_checksum_fla        fla          fla          Y   0/0     3      -         0    -     0.03  
+  check_password__bcf            bcf          bcf          Y   1/1     -      -         0    -     0.00  
+  check_password__bcf_fla        bcf+fla      bcf+fla      Y   1/1     4      -         0    -     0.04  
+  check_password__fla            fla          fla          Y   0/0     4      -         0    -     0.04  
+  check_password__str_bcf        str+bcf      str+bcf      Y   1/1     -      3/3       0    3/3   0.08  
+  check_password__str_bcf_fla    str+bcf+fla  str+bcf+fla  Y   1/1     10     3/3       0    3/3   0.52  
+  check_password__str_fla        str+fla      str+fla      Y   0/0     10     3/3       0    3/3   0.52  
+  log_event__bcf                 bcf          bcf          Y   1/1     -      -         0    -     0.00  
+  log_event__bcf_fla             bcf+fla      bcf+fla      Y   1/1     6      -         0    -     0.05  
+  log_event__fla                 fla          fla          Y   0/0     6      -         0    -     0.06  
+  log_event__str_bcf             str+bcf      str+bcf      Y   1/1     -      6/6       0    6/6   0.44  
+  log_event__str_bcf_fla         str+bcf+fla  str+bcf+fla  Y   1/1     18     6/6       0    6/6   0.69  
+  log_event__str_fla             str+fla      str+fla      Y   0/0     18     6/6       0    6/6   0.68  
+  validate_license__bcf_fla      bcf+fla      bcf+fla      Y   1/1     15     -         0    -     0.14  
+  validate_license__fla          fla          fla          Y   0/0     15     -         0    -     0.14  
+  validate_license__str_bcf      str+bcf      str+bcf      Y   1/1     -      7/7       0    7/7   3.80  
+  validate_license__str_bcf_fla  str+bcf+fla  str+bcf+fla  Y   1/1     29     7/7       0    7/7   1.27  
+  validate_license__str_fla      str+fla      str+fla      Y   0/0     29     7/7       0    7/7   1.28  
+  hardneg_O2                     clean        clean        Y   0/0     -      -         0    -     0.06  
+
+[BANG 2] detector theo ky thuat (TP/FP/FN/TN tren 33 file) + khop dung TAP ky thuat
+  StringEncoding         TP=12  FN=0   FP=0   TN=21  recall=12/12 (Wilson95 [75.7%,100.0%]) precision=12/12
+  ControlFlowBreaking    TP=14  FN=0   FP=0   TN=19  recall=14/14 (Wilson95 [78.5%,100.0%]) precision=14/14
+  ControlFlowFlattening  TP=15  FN=0   FP=0   TN=18  recall=15/15 (Wilson95 [79.6%,100.0%]) precision=15/15
+  khop dung tap ky thuat: 33/33 file (Wilson95 [89.6%,100.0%])
+
+[BANG 3] deob theo TO HOP ky thuat
+  to hop       n    BCF resolve      CFF khoi phuc  chuoi FULL/GT      FP       buf   
+  clean        7    -                -              -                  0        -     
+  str          3    -                -              16/16              0        16/16 
+  bcf          5    5/5              -              -                  0        -     
+  fla          6    -                6/6            -                  0        -     
+  str+bcf      3    3/3              -              16/16              0        16/16 
+  str+fla      3    -                3/3            16/16              0        16/16 
+  bcf+fla      3    3/3              3/3            -                  0        -     
+  str+bcf+fla  3    3/3              3/3            16/16              0        16/16 
+  wrapper tren file khong BCF = 0 ; dispatcher tren file khong CFF = 0 ; chuoi tren file khong StringEncoding = 0
+
+[BANG 4] tung chuoi GT: static(+B4) -> pipeline day du
+  check_password_str             "S3cr3t_P@ss_2026"   neon    FULL     -> FULL    
+  check_password_str             "Access granted\n"   neon    FULL     -> FULL    
+  check_password_str             "Access denied\n"    scalar  MISS     -> FULL    
+  log_event_str                  "[DEBUG] "           neon    FULL     -> FULL    
+  log_event_str                  "[INFO] "            neon    FULL     -> FULL    
+  log_event_str                  "[WARN] "            neon    FULL     -> FULL    
+  log_event_str                  "[ERROR] "           neon    FULL     -> FULL    
+  log_event_str                  "[?] "               neon    FULL     -> FULL    
+  log_event_str                  "%s%s\n"             neon    FULL     -> FULL    
+  validate_license_str           "LIC-"               neon    FULL     -> FULL    
+  validate_license_str           "HUST2026"           neon    FULL     -> FULL    
+  validate_license_str           "bad prefix\n"       neon    FULL     -> FULL    
+  validate_license_str           "too short\n"        neon    PARTIAL  -> FULL    
+  validate_license_str           "vendor mismatch\n"  scalar  MISS     -> FULL    
+  validate_license_str           "checksum fail\n"    scalar  MISS     -> FULL    
+  validate_license_str           "license ok\n"       neon    FULL     -> FULL    
+  check_password__str_bcf        "S3cr3t_P@ss_2026"   neon    FULL     -> FULL    
+  check_password__str_bcf        "Access granted\n"   neon    FULL     -> FULL    
+  check_password__str_bcf        "Access denied\n"    scalar  MISS     -> FULL    
+  check_password__str_bcf_fla    "S3cr3t_P@ss_2026"   neon    FULL     -> FULL    
+  check_password__str_bcf_fla    "Access granted\n"   neon    MISS     -> FULL    
+  check_password__str_bcf_fla    "Access denied\n"    scalar  MISS     -> FULL    
+  check_password__str_fla        "S3cr3t_P@ss_2026"   neon    FULL     -> FULL    
+  check_password__str_fla        "Access granted\n"   neon    MISS     -> FULL    
+  check_password__str_fla        "Access denied\n"    scalar  MISS     -> FULL    
+  log_event__str_bcf             "[DEBUG] "           neon    FULL     -> FULL    
+  log_event__str_bcf             "[INFO] "            neon    FULL     -> FULL    
+  log_event__str_bcf             "[WARN] "            neon    FULL     -> FULL    
+  log_event__str_bcf             "[ERROR] "           neon    FULL     -> FULL    
+  log_event__str_bcf             "[?] "               neon    FULL     -> FULL    
+  log_event__str_bcf             "%s%s\n"             neon    FULL     -> FULL    
+  log_event__str_bcf_fla         "[DEBUG] "           neon    FULL     -> FULL    
+  log_event__str_bcf_fla         "[INFO] "            neon    FULL     -> FULL    
+  log_event__str_bcf_fla         "[WARN] "            neon    FULL     -> FULL    
+  log_event__str_bcf_fla         "[ERROR] "           neon    MISS     -> FULL    
+  log_event__str_bcf_fla         "[?] "               neon    MISS     -> FULL    
+  log_event__str_bcf_fla         "%s%s\n"             neon    MISS     -> FULL    
+  log_event__str_fla             "[DEBUG] "           neon    FULL     -> FULL    
+  log_event__str_fla             "[INFO] "            neon    FULL     -> FULL    
+  log_event__str_fla             "[WARN] "            neon    FULL     -> FULL    
+  log_event__str_fla             "[ERROR] "           neon    MISS     -> FULL    
+  log_event__str_fla             "[?] "               neon    MISS     -> FULL    
+  log_event__str_fla             "%s%s\n"             neon    MISS     -> FULL    
+  validate_license__str_bcf      "LIC-"               neon    FULL     -> FULL    
+  validate_license__str_bcf      "HUST2026"           neon    FULL     -> FULL    
+  validate_license__str_bcf      "bad prefix\n"       neon    FULL     -> FULL    
+  validate_license__str_bcf      "too short\n"        neon    PARTIAL  -> FULL    
+  validate_license__str_bcf      "vendor mismatch\n"  scalar  MISS     -> FULL    
+  validate_license__str_bcf      "checksum fail\n"    scalar  MISS     -> FULL    
+  validate_license__str_bcf      "license ok\n"       neon    FULL     -> FULL    
+  validate_license__str_bcf_fla  "LIC-"               neon    MISS     -> FULL    
+  validate_license__str_bcf_fla  "HUST2026"           neon    FULL     -> FULL    
+  validate_license__str_bcf_fla  "bad prefix\n"       neon    FULL     -> FULL    
+  validate_license__str_bcf_fla  "too short\n"        neon    PARTIAL  -> FULL    
+  validate_license__str_bcf_fla  "vendor mismatch\n"  scalar  MISS     -> FULL    
+  validate_license__str_bcf_fla  "checksum fail\n"    scalar  MISS     -> FULL    
+  validate_license__str_bcf_fla  "license ok\n"       neon    FULL     -> FULL    
+  validate_license__str_fla      "LIC-"               neon    MISS     -> FULL    
+  validate_license__str_fla      "HUST2026"           neon    FULL     -> FULL    
+  validate_license__str_fla      "bad prefix\n"       neon    FULL     -> FULL    
+  validate_license__str_fla      "too short\n"        neon    PARTIAL  -> FULL    
+  validate_license__str_fla      "vendor mismatch\n"  scalar  MISS     -> FULL    
+  validate_license__str_fla      "checksum fail\n"    scalar  MISS     -> FULL    
+  validate_license__str_fla      "license ok\n"       neon    FULL     -> FULL    
+
+[BANG 5] metric (mau so ghi ro)
+  co StringEncoding (moi to hop)   NEON       static  recall_strict=38/52=73.1% (Wilson95 [59.7%,83.2%])  lenient=42/52
+  co StringEncoding (moi to hop)   NEON       day du  recall_strict=52/52=100.0% (Wilson95 [93.1%,100.0%])  lenient=52/52
+  co StringEncoding (moi to hop)   tat ca GT  static  recall_strict=38/64=59.4% (Wilson95 [47.1%,70.5%])  lenient=42/64
+  co StringEncoding (moi to hop)   tat ca GT  day du  recall_strict=64/64=100.0% (Wilson95 [94.3%,100.0%])  lenient=64/64
+  str khong CFF                    NEON       static  recall_strict=24/26=92.3% (Wilson95 [75.9%,97.9%])  lenient=26/26
+  str khong CFF                    NEON       day du  recall_strict=26/26=100.0% (Wilson95 [87.1%,100.0%])  lenient=26/26
+  str khong CFF                    tat ca GT  static  recall_strict=24/32=75.0% (Wilson95 [57.9%,86.7%])  lenient=26/32
+  str khong CFF                    tat ca GT  day du  recall_strict=32/32=100.0% (Wilson95 [89.3%,100.0%])  lenient=32/32
+  str + CFF                        NEON       static  recall_strict=14/26=53.8% (Wilson95 [35.5%,71.2%])  lenient=16/26
+  str + CFF                        NEON       day du  recall_strict=26/26=100.0% (Wilson95 [87.1%,100.0%])  lenient=26/26
+  str + CFF                        tat ca GT  static  recall_strict=14/32=43.8% (Wilson95 [28.2%,60.7%])  lenient=16/32
+  str + CFF                        tat ca GT  day du  recall_strict=32/32=100.0% (Wilson95 [89.3%,100.0%])  lenient=32/32
+  precision chuoi = 64/64  FP=0
+  ablation check_password__str_bcf      khong qua cfbreak: 0/3 chuoi GT ; day du 3/3
+  ablation check_password__str_bcf_fla  khong qua cfbreak: 0/3 chuoi GT ; day du 3/3
+  ablation check_password__str_bcf_fla  bo buoc [4b] CFF-emu: 1/3 chuoi GT ; day du 3/3
+  ablation check_password__str_fla      bo buoc [4b] CFF-emu: 1/3 chuoi GT ; day du 3/3
+  ablation log_event__str_bcf           khong qua cfbreak: 0/6 chuoi GT ; day du 6/6
+  ablation log_event__str_bcf_fla       khong qua cfbreak: 0/6 chuoi GT ; day du 6/6
+  ablation log_event__str_bcf_fla       bo buoc [4b] CFF-emu: 1/6 chuoi GT ; day du 6/6
+  ablation log_event__str_fla           bo buoc [4b] CFF-emu: 1/6 chuoi GT ; day du 6/6
+  ablation validate_license__str_bcf    khong qua cfbreak: 0/7 chuoi GT ; day du 7/7
+  ablation validate_license__str_bcf_fla khong qua cfbreak: 0/7 chuoi GT ; day du 7/7
+  ablation validate_license__str_bcf_fla bo buoc [4b] CFF-emu: 0/7 chuoi GT ; day du 7/7
+  ablation validate_license__str_fla    bo buoc [4b] CFF-emu: 0/7 chuoi GT ; day du 7/7
+  B4/CFF-emu verdict tong: {'AGREE': 12, 'callsite_confirmed': 10, 'sweep_confirmed': 26, 'sweep_added': 6, 'TEXT-AGREE/B4-BUF': 16, 'callsite_added': 18, 'EMU-EXTENDS': 2, 'callsite_corrected': 2, 'cffemu_confirmed': 4, 'cffemu_added': 16, 'cffemu_callsite_added': 24, 'NOT-FOUND': 12, 'cffemu_buf_added': 12}
+  runtime tong (pipeline, khong tinh auto-analysis) = 14.94s
+====================================================================================================

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# deob_cff.py --- Tuan C --- O-MVLL ControlFlowFlattening: khoi phuc may trang thai (annotate, KHONG patch).
+# deob_cff.py --- O-MVLL ControlFlowFlattening: khoi phuc may trang thai (annotate, KHONG patch).
 #
 # Co che (wC_dissect_*.log, SPEC-CFF.md): than ham -> vong lap `dispatcher` so sanh bien trang thai S
 # (thanh ghi w8, ban sao tren stack) voi cac hang 32-bit qua CAY TIM KIEM NHI PHAN (cmp/b.le/b.eq);
@@ -237,7 +237,7 @@ def find_dispatcher(program, func):
     return _find_replicated(program, blocks, succ, pred)
 
 def _find_replicated(program, blocks, succ, pred):
-    """Tuan D: backend -O2 co the NHAN BAN (tail-duplicate) dispatcher: khong con 1 khoi head co >=3 canh vao,
+    """backend -O2 co the NHAN BAN (tail-duplicate) dispatcher: khong con 1 khoi head co >=3 canh vao,
     ma cap `cmp wS,X ; b.cond` dau cay nam o CUOI khoi entry va CUOI khoi cap nhat S (vd check_password _fla).
     sreg = thanh ghi duoc cmp o nhieu khoi-dispatch thuan nhat; vung D = cac khoi thuan + khoi chi co `b` vao D;
     heads = khoi D co canh vao tu ngoai + cap cmp/b.cond o duoi khoi ngoai D ma moi successor deu trong D."""

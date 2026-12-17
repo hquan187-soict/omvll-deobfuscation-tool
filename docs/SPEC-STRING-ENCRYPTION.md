@@ -1,5 +1,5 @@
-# SPEC — O-MVLL StringEncoding (ket qua Tuan 3, dau vao Tuan 4)
-Cap nhat: 2026-10-31 (D3). Trang thai: DA VERIFY tren 3 mau (check_password,
+# SPEC — O-MVLL StringEncoding
+Cap nhat: 2026-10-31. Trang thai: DA VERIFY tren 3 mau (check_password,
 log_event, validate_license), model XOR xac nhan 2 chieu (boc tu asm + reimpl offline).
 
 ## 1. Thuat toan (da chung minh byte-exact)
@@ -26,20 +26,20 @@ plain[i] = cipher[i] XOR key[i mod 8]
 - guard: ldrb w,[x,#off]; tbnz/tbz w,#0,<skip> (dau)  +  mov w,#1; strb w,[x,#off] (cuoi).
 - key: cum mov/movk 4 lenh.  mix: eor v.16b/.8b (NEON) hoac eor w,w,#imm;strb (scalar).
 
-## 5. Huong deob Tuan 4 (CHOT)
+## 5. Huong deob
 - LOI: EmulatorHelper. Voi moi "string slot": ep guard=0, dat PC dau doan giai ma,
   chay toi str cuoi, doc buffer .bss toi \0 -> plaintext.
 - DOI CHUNG: reimplement XOR tren mau scalar de sanity-check.
 - GHI TRA: EOL comment + defined string data tai buffer VA tai call-site. ANNOTATE, khong patch.
 - SCOPE: theo entry_symbol trong manifest (tranh CRT glue).
 
-## 6. Muc mo phai xu Tuan 4
+## 6. Cac viec can xu ly
 1. Dinh vi ranh gioi stub tung chuoi (neo vao 'str [buffer]' -> lan nguoc toi 'ldrb guard'). <- nang nhat
 2. Buffer + do dai (doc .bss toi \0).
 3. Ep guard=0 truoc khi emulate.
 4. Map buffer .bss <-> call-site de comment dung cho.
-5. Migrate open_program -> open_project ngay dau Tuan 4.
+5. Migrate open_program -> open_project.
 
-## 7. Bang chung dinh kem (log da luu)
-w3_step1_check_password.log · w3_step2_reimpl.log · w3_step3_log_event.log ·
-w3_step3_validate_license.log · w3_step3_verify.log  (tat ca trong ./corpus/)
+## 7. Log thí nghiệm
+
+Log thí nghiệm gốc không đưa vào repo.

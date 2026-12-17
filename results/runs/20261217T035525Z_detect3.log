@@ -1,0 +1,345 @@
+# run_utc 2026-12-17T03:57:50Z : detect3 build/*.so build/combo/*.so
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+==============================================================================
+build/libcheck_password_clean.so
+  KET LUAN: CLEAN   (0.07s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libcheck_password_str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.02s)
+  [X] StringEncoding
+        ham check_password                           @001006a8  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libclassify_number_bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.01s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper classify_number @00100610 -> real code @001005d8
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libclassify_number_clean.so
+  KET LUAN: CLEAN   (0.00s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libclassify_number_fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.09s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham classify_number                          dispatcher 0x1006b4 (1 ban sao), bien trang thai w7, state0 0x7ae6462e
+            11 case, 11 state, 14 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 5
+==============================================================================
+build/libhardneg_O2.so
+  KET LUAN: CLEAN   (0.06s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libhardneg_O3.so
+  KET LUAN: CLEAN   (0.06s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/liblog_event_clean.so
+  KET LUAN: CLEAN   (0.00s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/liblog_event_str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.03s)
+  [X] StringEncoding
+        ham log_event                                @00100680  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libsum_digits_checksum_bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.00s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper sum_digits_checksum @00100618 -> real code @001005e0
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libsum_digits_checksum_clean.so
+  KET LUAN: CLEAN   (0.00s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libsum_digits_checksum_fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.02s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham sum_digits_checksum                      dispatcher 0x10062c (1 ban sao), bien trang thai w17, state0 0x7ae6462e
+            3 case, 3 state, 3 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 2
+==============================================================================
+build/libvalidate_license_bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.01s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper validate_license @00100900 -> real code @00100728
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libvalidate_license_clean.so
+  KET LUAN: CLEAN   (0.01s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libvalidate_license_combo.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking   (0.01s)
+  [X] StringEncoding
+        ham FUN_001007a8 (real code cua validate_license) @001007a8  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper validate_license @00100e38 -> real code @001007a8
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libvalidate_license_fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.13s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham validate_license                         dispatcher 0x100798 (1 ban sao), bien trang thai w8, state0 0x7ae6462e
+            15 case, 15 state, 19 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 6
+==============================================================================
+build/libvalidate_license_str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.02s)
+  [X] StringEncoding
+        ham validate_license                         @00100768  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libvending_fsm_clean.so
+  KET LUAN: CLEAN   (0.01s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/libvending_fsm_fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.10s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham vending_fsm                              dispatcher 0x10069c (1 ban sao), bien trang thai w8, state0 0x7ae6462e
+            11 case, 12 state, 18 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 9
+==============================================================================
+build/combo/libcheck_password__bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.00s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper check_password @001006d0 -> real code @00100688
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libcheck_password__bcf_fla.so
+  KET LUAN: O-MVLL: ControlFlowBreaking + ControlFlowFlattening   (0.04s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper check_password @001007dc -> real code @001006a0
+  [X] ControlFlowFlattening
+        ham FUN_001006a0 (real code cua check_password) dispatcher 0x100714 (4 ban sao), bien trang thai w8, state0 0x7ae6462e
+            4 case, 4 state, 4 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 2
+==============================================================================
+build/combo/libcheck_password__fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.04s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham check_password                           dispatcher 0x1006d4 (4 ban sao), bien trang thai w8, state0 0x7ae6462e
+            4 case, 4 state, 4 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 2
+==============================================================================
+build/combo/libcheck_password__str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.01s)
+  [X] StringEncoding
+        ham check_password                           @001006a8  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libcheck_password__str_bcf.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking   (0.01s)
+  [X] StringEncoding
+        ham FUN_001006e8 (real code cua check_password) @001006e8  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper check_password @0010091c -> real code @001006e8
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libcheck_password__str_bcf_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening   (0.14s)
+  [X] StringEncoding
+        ham FUN_001006f8 (real code cua check_password) @001006f8  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper check_password @00100bcc -> real code @001006f8
+  [X] ControlFlowFlattening
+        ham FUN_001006f8 (real code cua check_password) dispatcher 0x1007dc (5 ban sao), bien trang thai w8, state0 0x64f461c7
+            10 case, 10 state, 13 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 5
+==============================================================================
+build/combo/libcheck_password__str_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowFlattening   (0.14s)
+  [X] StringEncoding
+        ham check_password                           @001006b8  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham check_password                           dispatcher 0x10079c (5 ban sao), bien trang thai w8, state0 0x64f461c7
+            10 case, 10 state, 13 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 5
+==============================================================================
+build/combo/liblog_event__bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.00s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper log_event @00100684 -> real code @00100648
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/liblog_event__bcf_fla.so
+  KET LUAN: O-MVLL: ControlFlowBreaking + ControlFlowFlattening   (0.06s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper log_event @0010087c -> real code @00100660
+  [X] ControlFlowFlattening
+        ham FUN_00100660 (real code cua log_event)   dispatcher 0x10073c (1 ban sao), bien trang thai w24, state0 0x7ae6462e
+            6 case, 6 state, 9 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 5
+==============================================================================
+build/combo/liblog_event__fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.05s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham log_event                                dispatcher 0x1006fc (1 ban sao), bien trang thai w24, state0 0x7ae6462e
+            6 case, 6 state, 9 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 5
+==============================================================================
+build/combo/liblog_event__str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.03s)
+  [X] StringEncoding
+        ham log_event                                @00100680  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/liblog_event__str_bcf.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking   (0.03s)
+  [X] StringEncoding
+        ham FUN_001006c0 (real code cua log_event)   @001006c0  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper log_event @001009e4 -> real code @001006c0
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/liblog_event__str_bcf_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening   (0.18s)
+  [X] StringEncoding
+        ham FUN_001006e8 (real code cua log_event)   @001006e8  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper log_event @00100db4 -> real code @001006e8
+  [X] ControlFlowFlattening
+        ham FUN_001006e8 (real code cua log_event)   dispatcher 0x10083c (1 ban sao), bien trang thai w24, state0 0x760d03f6
+            18 case, 18 state, 27 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 11
+==============================================================================
+build/combo/liblog_event__str_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowFlattening   (0.18s)
+  [X] StringEncoding
+        ham log_event                                @001006a8  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham log_event                                dispatcher 0x1007fc (1 ban sao), bien trang thai w24, state0 0x760d03f6
+            18 case, 18 state, 27 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 11
+==============================================================================
+build/combo/libvalidate_license__bcf.so
+  KET LUAN: O-MVLL: ControlFlowBreaking   (0.01s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper validate_license @00100900 -> real code @00100728
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libvalidate_license__bcf_fla.so
+  KET LUAN: O-MVLL: ControlFlowBreaking + ControlFlowFlattening   (0.13s)
+  [ ] StringEncoding
+  [X] ControlFlowBreaking
+        wrapper validate_license @00100bbc -> real code @00100740
+  [X] ControlFlowFlattening
+        ham FUN_00100740 (real code cua validate_license) dispatcher 0x1007d8 (1 ban sao), bien trang thai w8, state0 0x7ae6462e
+            15 case, 15 state, 19 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 6
+==============================================================================
+build/combo/libvalidate_license__fla.so
+  KET LUAN: O-MVLL: ControlFlowFlattening   (0.14s)
+  [ ] StringEncoding
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham validate_license                         dispatcher 0x100798 (1 ban sao), bien trang thai w8, state0 0x7ae6462e
+            15 case, 15 state, 19 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 6
+==============================================================================
+build/combo/libvalidate_license__str.so
+  KET LUAN: O-MVLL: StringEncoding   (0.01s)
+  [X] StringEncoding
+        ham validate_license                         @00100768  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libvalidate_license__str_bcf.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking   (0.01s)
+  [X] StringEncoding
+        ham FUN_001007a8 (real code cua validate_license) @001007a8  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper validate_license @00100e38 -> real code @001007a8
+  [ ] ControlFlowFlattening
+==============================================================================
+build/combo/libvalidate_license__str_bcf_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening   (0.48s)
+  [X] StringEncoding
+        ham FUN_001007e0 (real code cua validate_license) @001007e0  dau hieu I1+I2+I3
+  [X] ControlFlowBreaking
+        wrapper validate_license @00101378 -> real code @001007e0
+  [X] ControlFlowFlattening
+        ham FUN_001007e0 (real code cua validate_license) dispatcher 0x1008f4 (4 ban sao), bien trang thai w8, state0 0xd29376d0
+            29 case, 29 state, 40 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 13
+==============================================================================
+build/combo/libvalidate_license__str_fla.so
+  KET LUAN: O-MVLL: StringEncoding + ControlFlowFlattening   (0.48s)
+  [X] StringEncoding
+        ham validate_license                         @001007a0  dau hieu I1+I2+I3
+  [ ] ControlFlowBreaking
+  [X] ControlFlowFlattening
+        ham validate_license                         dispatcher 0x1008b4 (4 ban sao), bien trang thai w8, state0 0xd29376d0
+            29 case, 29 state, 40 chuyen trang thai, DefaultCase gia: co, CC khoi phuc 13

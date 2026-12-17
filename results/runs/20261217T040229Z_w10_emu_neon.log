@@ -1,0 +1,189 @@
+# run_utc 2026-12-17T04:02:43Z : ./tool/w10_emu_neon.py
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+====================================================================================
+[w10 B4] PcodeEmulator + NEON userop (compose) --- kiem chung cheo static vs emu
+run_utc=2026-12-17T04:02:43Z
+====================================================================================
+
+--- SWEEP check_password: 10 block-waypoint, emu-only tim duoc 3/3 GT; FP=[]; miss=[]
+      run target=001006a8 status=reached steps=40 forced=0
+      run target=001006c4 status=reached steps=40 forced=0
+      run target=00100734 status=reached steps=40 forced=0
+      run target=00100750 status=reached steps=101 forced=1
+      run target=00100778 status=reached steps=101 forced=1
+      run target=00100834 status=reached steps=77 forced=0
+      run target=00100858 status=reached steps=53 forced=1
+      run target=00100860 status=reached steps=77 forced=0
+      run target=001008c0 status=reached steps=77 forced=0
+      run target=001008c8 status=ret-before-waypoint steps=82 forced=0
+      00108b20 "S3cr3t_P@ss_2026"
+      00108b54 "Access denied\n"
+      00108b40 "Access granted\n"
+
+--- check_password (build/libcheck_password_str.so): static recovered=2
+  [AGREE] buf=00108b20 static="S3cr3t_P@ss_2026" emu="S3cr3t_P@ss_2026"
+         emu: status=reached steps=40 forced=0 ushl_calls=3 target=00100704(waypoint-ldr) t=0.005s
+         control(no userop): status=EXC@001006e8: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@4cf1ec2 plain=""
+         .bss written: 00108b20="S3cr3t_P@ss_2026"
+         first NEON_ushl op: (register, 0x5020, 16) CALLOTHER (const, 0x126, 4) , (register, 0x5000, 16) , (register, 0x5020, 16) , (const, 0x8, 1)
+  [AGREE] buf=00108b40 static="Access granted\n" emu="Access granted\n"
+         emu: status=reached steps=77 forced=0 ushl_calls=6 target=001008a4(waypoint-ldr) t=0.008s
+         control(no userop): status=EXC@001006e8: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@4246f904 plain=""
+         .bss written: 00108b20="S3cr3t_P@ss_2026", 00108b40="Access granted\n"
+
+--- SWEEP log_event: 20 block-waypoint, emu-only tim duoc 6/6 GT; FP=[]; miss=[]
+      run target=00100680 status=reached steps=76 forced=0
+      run target=0010068c status=reached steps=76 forced=0
+      run target=00100690 status=reached steps=71 forced=1
+      run target=00100698 status=reached steps=75 forced=2
+      run target=001006bc status=reached steps=75 forced=2
+      run target=0010070c status=reached steps=72 forced=1
+      run target=00100714 status=reached steps=72 forced=1
+      run target=0010071c status=reached steps=79 forced=2
+      run target=00100740 status=reached steps=79 forced=2
+      run target=0010079c status=reached steps=71 forced=1
+      run target=001007c0 status=reached steps=71 forced=1
+      run target=00100810 status=reached steps=76 forced=0
+      run target=00100834 status=reached steps=76 forced=0
+      run target=00100890 status=reached steps=73 forced=2
+      run target=001008b4 status=reached steps=73 forced=2
+      run target=00100900 status=reached steps=76 forced=0
+      run target=00100910 status=reached steps=76 forced=0
+      run target=00100918 status=reached steps=76 forced=0
+      run target=00100934 status=reached steps=76 forced=0
+      run target=00100998 status=reached steps=76 forced=0
+      00108bd0 "[DEBUG] "
+      00108c14 "%s%s\n"
+      00108c0c "[?] "
+      00108be0 "[INFO] "
+      00108c00 "[ERROR] "
+      00108bf0 "[WARN] "
+
+--- log_event (build/liblog_event_str.so): static recovered=6
+  [TEXT-AGREE/B4-BUF@00108be0] buf=None static="[INFO] " emu=""
+         emu: status=reached steps=75 forced=2 ushl_calls=5 target=001006fc(waypoint-ldr) t=0.008s
+         control(no userop): status=EXC@001006e0: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@6a0d47e8 plain=""
+         .bss written: 00108be0="[INFO] ", 00108c14="%s%s\n"
+  [TEXT-AGREE/B4-BUF@00108c00] buf=None static="[ERROR] " emu=""
+         emu: status=reached steps=79 forced=2 ushl_calls=5 target=00100780(waypoint-ldr) t=0.008s
+         control(no userop): status=EXC@00100764: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@480d3c40 plain=""
+         .bss written: 00108c00="[ERROR] ", 00108c14="%s%s\n"
+  [TEXT-AGREE/B4-BUF@00108bd0] buf=None static="[DEBUG] " emu=""
+         emu: status=reached steps=76 forced=0 ushl_calls=5 target=00100874(waypoint-ldr) t=0.007s
+         control(no userop): status=EXC@00100858: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@3f69b166 plain=""
+         .bss written: 00108bd0="[DEBUG] ", 00108c14="%s%s\n"
+  [TEXT-AGREE/B4-BUF@00108bf0] buf=None static="[WARN] " emu=""
+         emu: status=reached steps=73 forced=2 ushl_calls=5 target=001008f4(waypoint-ldr) t=0.007s
+         control(no userop): status=EXC@001008d8: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@4e7e7763 plain=""
+         .bss written: 00108bf0="[WARN] ", 00108c14="%s%s\n"
+  [AGREE] buf=00108c0c static="[?] " emu="[?] "
+         emu: status=reached steps=71 forced=1 ushl_calls=4 target=00100808(waypoint-ldr) t=0.006s
+         control(no userop): status=EXC@001007d8: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@4ecc4b43 plain=""
+         .bss written: 00108c0c="[?] ", 00108c14="%s%s\n"
+  [AGREE] buf=00108c14 static="%s%s\n" emu="%s%s\n"
+         emu: status=reached steps=76 forced=0 ushl_calls=5 target=00100994(waypoint-ldr) t=0.006s
+         control(no userop): status=EXC@00100858: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@6f8281e6 plain=""
+         .bss written: 00108bd0="[DEBUG] ", 00108c14="%s%s\n"
+
+--- SWEEP validate_license: 36 block-waypoint, emu-only tim duoc 7/7 GT; FP=[]; miss=[]
+      run target=00100768 status=reached steps=36 forced=0
+      run target=00100794 status=reached steps=36 forced=0
+      run target=001007e8 status=reached steps=36 forced=0
+      run target=00100800 status=reached steps=85 forced=1
+      run target=00100824 status=reached steps=49 forced=2
+      run target=0010082c status=reached steps=39 forced=0
+      run target=0010083c status=reached steps=86 forced=0
+      run target=00100860 status=reached steps=53 forced=1
+      run target=00100868 status=reached steps=85 forced=1
+      run target=001008e4 status=reached steps=478 forced=3
+      run target=001008f8 status=reached steps=81 forced=1
+      run target=00100918 status=reached steps=81 forced=1
+      run target=00100988 status=reached steps=81 forced=1
+      run target=0010099c status=budget steps=4000 forced=2
+      run target=001009a4 status=budget steps=4000 forced=2
+      run target=001009b0 status=reached steps=86 forced=0
+      run target=00100a34 status=reached steps=145 forced=1
+      run target=00100a58 status=reached steps=94 forced=2
+      run target=00100a60 status=budget steps=4000 forced=3
+      run target=00100a8c status=budget steps=4000 forced=3
+      run target=00100acc status=reached steps=1202 forced=4
+      run target=00100af8 status=budget steps=4000 forced=5
+      run target=00100b00 status=budget steps=4000 forced=2
+      run target=00100b18 status=budget steps=4000 forced=2
+      run target=00100b2c status=reached steps=478 forced=3
+      run target=00100b3c status=budget steps=4000 forced=4
+      run target=00100b44 status=budget steps=4000 forced=4
+      run target=00100b54 status=reached steps=478 forced=3
+      run target=00100b70 status=reached steps=493 forced=4
+      run target=00100b94 status=reached steps=441 forced=5
+      run target=00100b9c status=reached steps=478 forced=3
+      run target=00100bc4 status=reached steps=478 forced=3
+      run target=00100c40 status=reached steps=493 forced=4
+      run target=00100d10 status=reached steps=145 forced=1
+      run target=00100ddc status=reached steps=86 forced=0
+      run target=00100de4 status=ret-before-waypoint steps=91 forced=0
+      00109070 "LIC-"
+      00109078 "bad prefix\n"
+      00109088 "too short\n"
+      00109098 "HUST2026"
+      001090d8 "license ok\n"
+      001090b0 "vendor mismatch\n"
+      001090c4 "checksum fail\n"
+
+--- validate_license (build/libvalidate_license_str.so): static recovered=5
+  [TEXT-AGREE/B4-BUF@00109078] buf=None static="bad prefix\n" emu=""
+         emu: status=reached steps=85 forced=1 ushl_calls=5 target=001008d8(waypoint-ldr) t=0.006s
+         control(no userop): status=EXC@001007ac: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@5b7600ec plain=""
+         .bss written: 00109070="LIC-", 00109078="bad prefix\n"
+  [AGREE] buf=00109098 static="HUST2026" emu="HUST2026"
+         emu: status=reached steps=81 forced=1 ushl_calls=5 target=00100958(waypoint-ldr) t=0.006s
+         control(no userop): status=EXC@001007ac: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@43f23338 plain=""
+         .bss written: 00109070="LIC-", 00109098="HUST2026"
+  [EMU-EXTENDS] buf=00109088 static="too shor" emu="too short\n"
+         emu: status=reached steps=86 forced=0 ushl_calls=5 target=00100a00(waypoint-ldr) t=0.006s
+         control(no userop): status=EXC@001007ac: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@2ca8bd50 plain=""
+         .bss written: 00109070="LIC-", 00109088="too short\n"
+  [TEXT-AGREE/B4-BUF@001090d8] buf=None static="license ok\n" emu=""
+         emu: status=reached steps=478 forced=3 ushl_calls=8 target=00100c30(waypoint-ldr) t=0.042s
+         control(no userop): status=EXC@001007ac: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@47db5b8f plain=""
+         .bss written: 00109070="LIC-", 00109098="HUST2026", 001090d8="license ok\n"
+  [AGREE] buf=00109070 static="LIC-" emu="LIC-"
+         emu: status=reached steps=36 forced=0 ushl_calls=2 target=001007e4(waypoint-ldr) t=0.004s
+         control(no userop): status=EXC@001007ac: ghidra.pcode.exec.PcodeExecutionException: Sleigh userop 'NEON_ushl' is not in the library ghidra.pcode.exec.ComposedPcodeUseropLibrary@2c4142f8 plain=""
+         .bss written: 00109070="LIC-"
+  [clean control] check_password_clean         blocks=1  .bss strings=0 []
+  [clean control] log_event_clean              blocks=3  .bss strings=0 []
+  [clean control] classify_number_clean        blocks=1  .bss strings=0 []
+  [clean control] sum_digits_checksum_clean    blocks=5  .bss strings=0 []
+  [clean control] vending_fsm_clean            blocks=13  .bss strings=0 []
+  [clean control] validate_license_clean       blocks=19  .bss strings=0 []
+
+====================================================================================
+[METRICS B4]  n = 13 chuoi static recovered (mau so)
+   AGREE                    = 6/13
+   EMU-EXTENDS              = 1/13
+   TEXT-AGREE/B4-BUF        = 6/13
+   TEXT-AGREE/BUF-MISMATCH  = 0/13
+   TEXT-AMBIGUOUS           = 0/13
+   DISAGREE                 = 0/13
+   EMPTY                    = 0/13
+   NOT-FOUND                = 0/13
+   => emu xac nhan TEXT static (khop byte-exact)   = 12/13
+   => emu bo sung TEXT day du hon static (EXTENDS)  = 1/13
+   => buffer static duoc emu xac nhan              = 7/7 co buf
+   => buffer static bi emu bac bo (MISMATCH)       = 0
+   => buffer None duoc emu dinh vi duy nhat (B4)   = 6/6 None
+   => DISAGREE (2 co che mau thuan)                = 0
+   control (KHONG userop): chet o NEON_ushl = 13/13 ; ra dung chuoi = 0/13
+   tong NEON_ushl da emulate = 63 ; runtime tong = 22.14s
+   SWEEP emu-only (doc lap static, n = 16 chuoi GT ca NEON + scalar): recall = 16/16 ; FP = 0
+   SWEEP tren 6 ban _clean (doi chung am): so chuoi .bss bi ghi = 0 (ky vong 0)
+====================================================================================

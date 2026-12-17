@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+export REPO="$(cd "$(dirname "$0")/.." && pwd)"   # goc repo (khong phu thuoc vi tri clone)
 set -euo pipefail
 
-# ================= Cấu hình (đường dẫn đã verify ở Tuần 1) =================
-ROOT="$HOME/odeob/corpus"
+# ================= Cấu hình =================
+ROOT="$REPO/corpus"
 NDK="$HOME/Library/Android/android-ndk-r29"
 CLANG="$NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang"
-OMVLL_DIR="$HOME/odeob/omvll"
+OMVLL_DIR="$REPO/omvll"
 OMVLL_PLUGIN="$OMVLL_DIR/omvll-ndk.dylib"
 OMVLL_PYLIB="$OMVLL_DIR/Python-3.10.7/Lib"
 TARGET="aarch64-linux-android24"
@@ -125,7 +126,7 @@ int validate_license(const char *key){
 }
 C_EOF
 
-# ================= [3] SINH 3 CONFIG _str (tai dung template Tuan 1) =================
+# ================= [3] SINH 3 CONFIG _str =================
 for fn in "${STR_FUNCS[@]}"; do
 cat > "$CFG/${fn}_str.py" <<CFG_EOF
 import omvll
@@ -185,7 +186,7 @@ done
 echo; echo "===== [6] SINH manifest.json ====="
 python3 - <<'PYGEN_EOF'
 import json, hashlib, os, datetime
-ROOT = os.path.expanduser("./corpus")
+ROOT = os.path.join(os.environ["REPO"], "corpus")
 BUILD = os.path.join(ROOT, "build")
 
 STR = {"check_password","log_event","validate_license"}
@@ -219,16 +220,16 @@ GT_CF = {
 }
 PLANNED = {
  "check_password":[], "log_event":[],
- "classify_number":[{"id":"classify_number_bcf","techniques":["ControlFlowBreaking"],"target_week":6}],
- "sum_digits_checksum":[{"id":"sum_digits_checksum_bcf","techniques":["ControlFlowBreaking"],"target_week":6}],
- "vending_fsm":[{"id":"vending_fsm_fla","techniques":["ControlFlowFlattening"],"target_week":9}],
+ "classify_number":[{"id":"classify_number_bcf","techniques":["ControlFlowBreaking"],"planned_stage":6}],
+ "sum_digits_checksum":[{"id":"sum_digits_checksum_bcf","techniques":["ControlFlowBreaking"],"planned_stage":6}],
+ "vending_fsm":[{"id":"vending_fsm_fla","techniques":["ControlFlowFlattening"],"planned_stage":9}],
  "validate_license":[
-    {"id":"validate_license_bcf","techniques":["ControlFlowBreaking"],"target_week":6},
-    {"id":"validate_license_combo","techniques":["StringEncoding","ControlFlowBreaking"],"target_week":9},
+    {"id":"validate_license_bcf","techniques":["ControlFlowBreaking"],"planned_stage":6},
+    {"id":"validate_license_combo","techniques":["StringEncoding","ControlFlowBreaking"],"planned_stage":9},
  ],
 }
 CF_NOTE = ("source_decision_points = so diem quyet dinh o MA NGUON; "
-           "so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8).")
+           "so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf.")
 
 def sha256(p):
     h=hashlib.sha256()
@@ -263,10 +264,10 @@ for fn in ALL:
 manifest={
  "corpus_version":"1.0",
  "generated_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
- "scope_note":"Tuan 2 chi sinh _clean + _str (da verify). _bcf/_fla/_combo khai bao o planned_variants, sinh o Tuan 6/9.",
+ "scope_note":"Script chi sinh _clean va _str. Cac mau _bcf, _fla va _combo nam trong planned_variants.",
  "toolchain":{"ndk":"29.0.14206865","omvll":"1.9.1",
               "target":"aarch64-linux-android24","opt":"-O2",
-              "clang":"NDK r29 clang-21 (ad-hoc signed, Tuan 1)"},
+              "clang":"NDK r29 clang-21 (ad-hoc signed)"},
  "functions":functions,
 }
 outp=os.path.join(ROOT,"manifest.json")

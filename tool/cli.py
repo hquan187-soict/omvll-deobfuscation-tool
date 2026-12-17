@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cli.py --- Tuan D --- MOT lenh cho ca cong cu (macOS truoc). Goi qua launcher `odeob` o goc repo.
+# cli.py --- MOT lenh cho ca cong cu (macOS truoc). Goi qua launcher `odeob` o goc repo.
 #   odeob obfuscate <src.c> -o <out.so> [--str] [--bcf] [--fla] [--funcs f1,f2] [--opt -O2]
 #   odeob detect <a.so> [b.so ...] [--json out.json]
 #   odeob deob <a.so> [--entry ten_ham] [--no-emu] [--project DIR] [--json out.json]
@@ -8,7 +8,7 @@
 # detect/deob chay Ghidra headless qua pyghidra; deob chi ANNOTATE (comment, label, bookmark), khong patch byte.
 import sys, os, json, argparse, subprocess, shutil, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.dirname(os.path.dirname(HERE))        # . (cap nhat khi doi bo cuc thu muc)
+ROOT = os.path.dirname(HERE)                         # goc repo (tool/ nam ngay duoi)
 
 def _env_paths():
     ndk = os.environ.get("ODEOB_NDK", os.path.expanduser("~/Library/Android/android-ndk-r29"))

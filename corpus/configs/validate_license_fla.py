@@ -1,7 +1,7 @@
 import omvll
 from functools import lru_cache
 
-# Tuan C: chi bat ControlFlowFlattening cho validate_license
+# Chi bat ControlFlowFlattening cho validate_license
 class MyConfig(omvll.ObfuscationConfig):
     def flatten_cfg(self, mod, func):
         return omvll.ControlFlowFlatteningOpt(func.name == "validate_license")

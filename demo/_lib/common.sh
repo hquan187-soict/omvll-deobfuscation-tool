@@ -3,9 +3,10 @@
 
 LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEMO_DIR="$(cd "$LIB_DIR/.." && pwd)"
-ROOT="${ODEOB_ROOT:-$(cd "$DEMO_DIR/.." && pwd)}"      # .
+ROOT="${ODEOB_ROOT:-$(cd "$DEMO_DIR/.." && pwd)}"      # goc repo
 CORPUS="$ROOT/corpus"
-SCRIPTS="$CORPUS/ghidra_scripts"
+SCRIPTS="$ROOT/tool"          # ma nguon cong cu
+EVAL="$ROOT/eval"             # script danh gia
 SAMPLES="$DEMO_DIR/samples"
 OUT_DIR="$DEMO_DIR/output"
 PY="${PY:-$ROOT/venv/bin/python}"

@@ -1,5 +1,5 @@
-# SPEC — O-MVLL ControlFlowBreaking (kết quả Tuần 7', đầu vào deob Module 2)
-Cập nhật: 2026-11-24 (D7'). Trạng thái: ĐÃ VERIFY trên 3 mẫu BCF (classify_number,
+# SPEC — O-MVLL ControlFlowBreaking
+Cập nhật: 2026-11-24. Trạng thái: ĐÃ VERIFY trên 3 mẫu BCF (classify_number,
 sum_digits_checksum, validate_license) bằng disassembly + cfg_diff.py ground truth.
 
 > Obfuscator: **O-MVLL v1.9.1** (Build38, Apache-2.0), default config
@@ -198,8 +198,7 @@ Bước 3 — Annotate:
 | OpaqueConstants          | Không                    | Cần config riêng              |
 | Opaque Predicate         | Không                    | Không có trong O-MVLL BCF     |
 
-**Bài học D7:** Luôn trace từ binary thực tế, không assume từ source code. Source có nhiều
-feature nhưng default config chỉ dùng subset đơn giản nhất.
+Cần đối chiếu với binary thực tế vì cấu hình mặc định chỉ bật một phần các tính năng trong mã nguồn.
 
 ## 9. Bằng chứng đính kèm
 

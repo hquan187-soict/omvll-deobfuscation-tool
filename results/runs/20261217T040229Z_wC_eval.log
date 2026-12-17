@@ -1,0 +1,410 @@
+# run_utc 2026-12-17T04:03:05Z : ./eval/wC_eval.py
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+[open_so] API = current
+================================================================================================
+[wC_eval] CFF deob --- run_utc=2026-12-17T04:03:05Z seed=2026 inputs/ham=40
+================================================================================================
+
+### vending_fsm_fla (build/libvending_fsm_fla.so) ham phan tich=vending_fsm
+    dispatcher=0x10069c sreg=w8 state0=0x7ae6462e cases=11 default_states=0 unmapped=0
+      case_0  @0x100680 state=0x0e4480c0 -> case_4
+      case_1  @0x100714 state=0xecfc6788 -> case_8,case_2,case_4,case_7
+      case_2  @0x100750 state=0x40991e75,0x74b633af -> case_4
+      case_3  @0x100778 state=0x39feefd0 -> case_2,case_4
+      case_4  @0x1007a8 state=0x760d03ec -> case_9
+      case_5  @0x1007d4 state=0x915bd224 -> case_4
+      case_6  @0x1007f4 state=0x64f461d0 -> case_0,case_4
+      case_7  @0x10082c state=0xb9936879 -> case_4,case_5
+      case_8  @0x100860 state=0x1bf14bb9 -> case_3,case_6
+      case_9  @0x10088c state=0x7ae6462e -> case_10,case_1
+      case_10 @0x100920 state=0x7935c142 -> - +RET
+    CC: clean=6 fla(Ghidra)=20 recovered=9 source(dp+1)=7
+    dong: state 12/12 dung case ; canh 17/17 nam trong do thi ; canh khoi phuc chua quan sat = 2
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.097s meet_iters=2
+
+### classify_number_fla (build/libclassify_number_fla.so) ham phan tich=classify_number
+    dispatcher=0x1006b4 sreg=w7 state0=0x7ae6462e cases=11 default_states=0 unmapped=0
+      case_0  @0x10069c state=0x915bd224 -> case_2
+      case_1  @0x1006dc state=0x7ae6462e -> case_5,case_9
+      case_2  @0x100714 state=0x1bf14bb9 -> case_6,case_3
+      case_3  @0x100760 state=0x64f461d0 -> case_7
+      case_4  @0x10078c state=0xb9936879 -> case_2
+      case_5  @0x1007a8 state=0x7935c142 -> case_2
+      case_6  @0x1007c4 state=0x0e4480c0 -> case_7
+      case_7  @0x1007e0 state=0x39feefd0 -> case_10,case_8
+      case_8  @0x10080c state=0x74b633af -> case_10
+      case_9  @0x100828 state=0xecfc6788 -> case_0,case_4
+      case_10 @0x100884 state=0x40991e75 -> - +RET
+    CC: clean=1 fla(Ghidra)=14 recovered=5 source(dp+1)=5
+    dong: state 11/11 dung case ; canh 14/14 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.088s meet_iters=2
+
+### sum_digits_checksum_fla (build/libsum_digits_checksum_fla.so) ham phan tich=sum_digits_checksum
+    dispatcher=0x10062c sreg=w17 state0=0x7ae6462e cases=3 default_states=0 unmapped=0
+      case_0  @0x100608 state=0xecfc6788 -> case_1
+      case_1  @0x100658 state=0x7ae6462e -> case_2,case_0
+      case_2  @0x100684 state=0x7935c142 -> - +RET
+    CC: clean=3 fla(Ghidra)=3 recovered=2 source(dp+1)=2
+    dong: state 3/3 dung case ; canh 3/3 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.022s meet_iters=2
+
+### validate_license_fla (build/libvalidate_license_fla.so) ham phan tich=validate_license
+    dispatcher=0x100798 sreg=w8 state0=0x7ae6462e cases=15 default_states=0 unmapped=0
+      case_0  @0x100760 state=0x7ae6462e -> case_2,case_7
+      case_1  @0x1007d8 state=0x1bf14bb9 -> case_11
+      case_2  @0x100840 state=0x7935c142 -> case_14
+      case_3  @0x1008a4 state=0xb9936879 -> case_11
+      case_4  @0x100904 state=0x74b633af -> case_9
+      case_5  @0x100954 state=0x7e745a77 -> case_8
+      case_6  @0x100990 state=0x40991e75 -> case_8
+      case_7  @0x1009d0 state=0xecfc6788 -> case_12,case_3
+      case_8  @0x100a08 state=0x760d03ec -> case_11
+      case_9  @0x100a2c state=0x0e4480c0 -> case_10,case_4
+      case_10 @0x100a70 state=0x39feefd0 -> case_6,case_5
+      case_11 @0x100ab8 state=0x566a5229 -> case_14
+      case_12 @0x100adc state=0x915bd224 -> case_1,case_13
+      case_13 @0x100b18 state=0x64f461d0 -> case_9
+      case_14 @0x100b58 state=0xd2937711 -> - +RET
+    CC: clean=11 fla(Ghidra)=21 recovered=6 source(dp+1)=5
+    dong: state 14/14 dung case ; canh 17/17 nam trong do thi ; canh khoi phuc chua quan sat = 2
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.127s meet_iters=2
+
+### check_password__fla (build/combo/libcheck_password__fla.so) ham phan tich=check_password
+    dispatcher=0x1006d4 sreg=w8 state0=0x7ae6462e cases=4 default_states=0 unmapped=0
+      case_0  @0x100708 state=0xecfc6788 -> case_3
+      case_1  @0x100728 state=0x7ae6462e -> case_2,case_0
+      case_2  @0x100748 state=0x7935c142 -> case_3
+      case_3  @0x100778 state=0xb9936879 -> - +RET
+    CC: clean=1 fla(Ghidra)=6 recovered=2 source(dp+1)=2
+    dong: state 4/4 dung case ; canh 4/4 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.033s meet_iters=2
+
+### check_password__str_fla (build/combo/libcheck_password__str_fla.so) ham phan tich=check_password
+    dispatcher=0x10079c sreg=w8 state0=0x64f461c7 cases=10 default_states=0 unmapped=0
+      case_0  @0x1007a8 state=0x566a5130 -> case_8
+      case_1  @0x1008bc state=0x7e745ae6 -> case_9
+      case_2  @0x1008ec state=0x64f461c7 -> case_5,case_7
+      case_3  @0x10091c state=0x760d036b -> case_0,case_8
+      case_4  @0x10094c state=0x74b633ae -> case_6,case_1
+      case_5  @0x1009b8 state=0x0e4480b7 -> case_7
+      case_6  @0x100a04 state=0x40991ee4 -> case_1
+      case_7  @0x100ae0 state=0x39feefc7 -> case_4,case_3
+      case_8  @0x100b24 state=0xd2937688 -> case_9
+      case_9  @0x100b68 state=0xaaf7088d -> - +RET
+    CC: clean=1 fla(Ghidra)=14 recovered=5 source(dp+1)=2
+    dong: state 10/10 dung case ; canh 10/10 nam trong do thi ; canh khoi phuc chua quan sat = 3
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.140s meet_iters=3
+
+### check_password__bcf_fla (build/combo/libcheck_password__bcf_fla.so) ham phan tich=FUN_001006a0
+    dispatcher=0x100714 sreg=w8 state0=0x7ae6462e cases=4 default_states=0 unmapped=0
+      case_0  @0x100748 state=0xecfc6788 -> case_3
+      case_1  @0x100768 state=0x7ae6462e -> case_2,case_0
+      case_2  @0x100788 state=0x7935c142 -> case_3
+      case_3  @0x1007b8 state=0xb9936879 -> - +RET
+    CC: clean=1 fla(Ghidra)=6 recovered=2 source(dp+1)=2
+    dong: state 4/4 dung case ; canh 4/4 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.028s meet_iters=2
+
+### check_password__str_bcf_fla (build/combo/libcheck_password__str_bcf_fla.so) ham phan tich=FUN_001006f8
+    dispatcher=0x1007dc sreg=w8 state0=0x64f461c7 cases=10 default_states=0 unmapped=0
+      case_0  @0x1007e8 state=0x566a5130 -> case_8
+      case_1  @0x1008fc state=0x7e745ae6 -> case_9
+      case_2  @0x10092c state=0x64f461c7 -> case_5,case_7
+      case_3  @0x10095c state=0x760d036b -> case_0,case_8
+      case_4  @0x10098c state=0x74b633ae -> case_6,case_1
+      case_5  @0x1009f8 state=0x0e4480b7 -> case_7
+      case_6  @0x100a44 state=0x40991ee4 -> case_1
+      case_7  @0x100b20 state=0x39feefc7 -> case_4,case_3
+      case_8  @0x100b64 state=0xd2937688 -> case_9
+      case_9  @0x100ba8 state=0xaaf7088d -> - +RET
+    CC: clean=1 fla(Ghidra)=14 recovered=5 source(dp+1)=2
+    dong: state 10/10 dung case ; canh 10/10 nam trong do thi ; canh khoi phuc chua quan sat = 3
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.139s meet_iters=3
+
+### log_event__fla (build/combo/liblog_event__fla.so) ham phan tich=log_event
+    dispatcher=0x1006fc sreg=w24 state0=0x7ae6462e cases=6 default_states=0 unmapped=0
+      case_0  @0x1006e4 state=0x7935c142 -> case_5
+      case_1  @0x10071c state=0x7ae6462e -> case_5,case_0,case_3,case_4,case_2
+      case_2  @0x100750 state=0xecfc6788 -> case_5
+      case_3  @0x100790 state=0x915bd224 -> case_5
+      case_4  @0x1007ac state=0xb9936879 -> case_5
+      case_5  @0x10081c state=0x64f461d0 -> - +RET
+    CC: clean=1 fla(Ghidra)=14 recovered=5 source(dp+1)=6
+    dong: state 6/6 dung case ; canh 9/9 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.050s meet_iters=2
+
+### log_event__str_fla (build/combo/liblog_event__str_fla.so) ham phan tich=log_event
+    dispatcher=0x1007fc sreg=w24 state0=0x760d03f6 cases=18 default_states=0 unmapped=0
+      case_0  @0x100798 state=0xd2937711 -> case_3
+      case_1  @0x10083c state=0x760d03f6 -> case_12,case_9,case_2,case_16,case_14,case_8
+      case_2  @0x100900 state=0x4dbd97ef -> case_5,case_13
+      case_3  @0x100958 state=0xaaf70918 -> case_7
+      case_4  @0x100994 state=0xfdd0418e -> case_11
+      case_5  @0x1009d8 state=0x3afa7023 -> case_7
+      case_6  @0x100a18 state=0x09d96ca7 -> case_7
+      case_7  @0x100a54 state=0x6a98894b -> case_10,case_17
+      case_8  @0x100aa8 state=0x91c5bf8b -> case_11,case_4
+      case_9  @0x100ad8 state=0x1a58a628 -> case_7
+      case_10 @0x100af4 state=0x3386bd3d -> case_17
+      case_11 @0x100b44 state=0x0eecc177 -> case_7
+      case_12 @0x100b64 state=0x0323326f -> case_6,case_15
+      case_13 @0x100ba8 state=0x436fcc0a -> case_5
+      case_14 @0x100bcc state=0x6d472bba -> case_9
+      case_15 @0x100c20 state=0x6c9f0db8 -> case_6
+      case_16 @0x100cac state=0x566a5239 -> case_3,case_0
+      case_17 @0x100d48 state=0x41c7ec51 -> - +RET
+    CC: clean=1 fla(Ghidra)=31 recovered=11 source(dp+1)=6
+    dong: state 18/18 dung case ; canh 21/21 nam trong do thi ; canh khoi phuc chua quan sat = 6
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.169s meet_iters=2
+
+### log_event__bcf_fla (build/combo/liblog_event__bcf_fla.so) ham phan tich=FUN_00100660
+    dispatcher=0x10073c sreg=w24 state0=0x7ae6462e cases=6 default_states=0 unmapped=0
+      case_0  @0x100724 state=0x7935c142 -> case_5
+      case_1  @0x10075c state=0x7ae6462e -> case_5,case_0,case_3,case_4,case_2
+      case_2  @0x100790 state=0xecfc6788 -> case_5
+      case_3  @0x1007d0 state=0x915bd224 -> case_5
+      case_4  @0x1007ec state=0xb9936879 -> case_5
+      case_5  @0x10085c state=0x64f461d0 -> - +RET
+    CC: clean=1 fla(Ghidra)=14 recovered=5 source(dp+1)=6
+    dong: state 6/6 dung case ; canh 9/9 nam trong do thi ; canh khoi phuc chua quan sat = 0
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.050s meet_iters=2
+
+### log_event__str_bcf_fla (build/combo/liblog_event__str_bcf_fla.so) ham phan tich=FUN_001006e8
+    dispatcher=0x10083c sreg=w24 state0=0x760d03f6 cases=18 default_states=0 unmapped=0
+      case_0  @0x1007d8 state=0xd2937711 -> case_3
+      case_1  @0x10087c state=0x760d03f6 -> case_12,case_9,case_2,case_16,case_14,case_8
+      case_2  @0x100940 state=0x4dbd97ef -> case_5,case_13
+      case_3  @0x100998 state=0xaaf70918 -> case_7
+      case_4  @0x1009d4 state=0xfdd0418e -> case_11
+      case_5  @0x100a18 state=0x3afa7023 -> case_7
+      case_6  @0x100a58 state=0x09d96ca7 -> case_7
+      case_7  @0x100a94 state=0x6a98894b -> case_10,case_17
+      case_8  @0x100ae8 state=0x91c5bf8b -> case_11,case_4
+      case_9  @0x100b18 state=0x1a58a628 -> case_7
+      case_10 @0x100b34 state=0x3386bd3d -> case_17
+      case_11 @0x100b84 state=0x0eecc177 -> case_7
+      case_12 @0x100ba4 state=0x0323326f -> case_6,case_15
+      case_13 @0x100be8 state=0x436fcc0a -> case_5
+      case_14 @0x100c0c state=0x6d472bba -> case_9
+      case_15 @0x100c60 state=0x6c9f0db8 -> case_6
+      case_16 @0x100cec state=0x566a5239 -> case_3,case_0
+      case_17 @0x100d88 state=0x41c7ec51 -> - +RET
+    CC: clean=1 fla(Ghidra)=31 recovered=11 source(dp+1)=6
+    dong: state 18/18 dung case ; canh 21/21 nam trong do thi ; canh khoi phuc chua quan sat = 6
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.168s meet_iters=2
+
+### validate_license__fla (build/combo/libvalidate_license__fla.so) ham phan tich=validate_license
+    dispatcher=0x100798 sreg=w8 state0=0x7ae6462e cases=15 default_states=0 unmapped=0
+      case_0  @0x100760 state=0x7ae6462e -> case_2,case_7
+      case_1  @0x1007d8 state=0x1bf14bb9 -> case_11
+      case_2  @0x100840 state=0x7935c142 -> case_14
+      case_3  @0x1008a4 state=0xb9936879 -> case_11
+      case_4  @0x100904 state=0x74b633af -> case_9
+      case_5  @0x100954 state=0x7e745a77 -> case_8
+      case_6  @0x100990 state=0x40991e75 -> case_8
+      case_7  @0x1009d0 state=0xecfc6788 -> case_12,case_3
+      case_8  @0x100a08 state=0x760d03ec -> case_11
+      case_9  @0x100a2c state=0x0e4480c0 -> case_10,case_4
+      case_10 @0x100a70 state=0x39feefd0 -> case_6,case_5
+      case_11 @0x100ab8 state=0x566a5229 -> case_14
+      case_12 @0x100adc state=0x915bd224 -> case_1,case_13
+      case_13 @0x100b18 state=0x64f461d0 -> case_9
+      case_14 @0x100b58 state=0xd2937711 -> - +RET
+    CC: clean=11 fla(Ghidra)=21 recovered=6 source(dp+1)=5
+    dong: state 14/14 dung case ; canh 17/17 nam trong do thi ; canh khoi phuc chua quan sat = 2
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.123s meet_iters=2
+
+### validate_license__str_fla (build/combo/libvalidate_license__str_fla.so) ham phan tich=validate_license
+    dispatcher=0x1008b4 sreg=w8 state0=0xd29376d0 cases=29 default_states=0 unmapped=0
+      case_0  @0x100928 state=0x35f33404 -> case_28
+      case_1  @0x100974 state=0x6c9f0e65 -> case_0
+      case_2  @0x1009b8 state=0x2db13180 -> case_11
+      case_3  @0x100a50 state=0x4dbd97ae -> case_13,case_17
+      case_4  @0x100aec state=0x3e427d1f -> case_26
+      case_5  @0x100b8c state=0x70daa89b -> case_14,case_27
+      case_6  @0x100bd0 state=0x1970769d -> case_18,case_20
+      case_7  @0x100c00 state=0x41c7ec10 -> case_5
+      case_8  @0x100c10 state=0x3386bcfc -> case_0
+      case_9  @0x100c20 state=0x6a9888fa -> case_8
+      case_10 @0x100cf8 state=0x3afa6fe2 -> case_21
+      case_11 @0x100d78 state=0x6d472c67 -> case_12,case_7
+      case_12 @0x100db4 state=0x1a58a5d5 -> case_8,case_9
+      case_13 @0x100de4 state=0x436fcbb7 -> case_10,case_21
+      case_14 @0x100e90 state=0xb6d6c3c1 -> case_6,case_16
+      case_15 @0x100f1c state=0x09d96d56 -> case_2,case_11
+      case_16 @0x100f7c state=0x9f64a383 -> case_4,case_26
+      case_17 @0x100fdc state=0xfdd0424b -> case_15,case_24
+      case_18 @0x101034 state=0x14d8970c -> case_19
+      case_19 @0x10106c state=0xc111363f -> case_0
+      case_20 @0x101088 state=0xa1180f9e -> case_18
+      case_21 @0x10115c state=0x91c5c03a -> case_28
+      case_22 @0x101180 state=0xd29376d0 -> case_3,case_25
+      case_23 @0x1011b0 state=0x0323332e -> case_1
+      case_24 @0x10122c state=0x0eecc226 -> case_23,case_1
+      case_25 @0x101270 state=0xaaf708c5 -> case_3
+      case_26 @0x1012a0 state=0xba574e7f -> case_19
+      case_27 @0x1012c0 state=0xea0c48c3 -> case_5
+      case_28 @0x101304 state=0xa9c4fe86 -> - +RET
+    CC: clean=11 fla(Ghidra)=42 recovered=13 source(dp+1)=5
+    dong: state 26/26 dung case ; canh 29/29 nam trong do thi ; canh khoi phuc chua quan sat = 11
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.478s meet_iters=3
+
+### validate_license__bcf_fla (build/combo/libvalidate_license__bcf_fla.so) ham phan tich=FUN_00100740
+    dispatcher=0x1007d8 sreg=w8 state0=0x7ae6462e cases=15 default_states=0 unmapped=0
+      case_0  @0x1007a0 state=0x7ae6462e -> case_2,case_7
+      case_1  @0x100818 state=0x1bf14bb9 -> case_11
+      case_2  @0x100880 state=0x7935c142 -> case_14
+      case_3  @0x1008e4 state=0xb9936879 -> case_11
+      case_4  @0x100944 state=0x74b633af -> case_9
+      case_5  @0x100994 state=0x7e745a77 -> case_8
+      case_6  @0x1009d0 state=0x40991e75 -> case_8
+      case_7  @0x100a10 state=0xecfc6788 -> case_12,case_3
+      case_8  @0x100a48 state=0x760d03ec -> case_11
+      case_9  @0x100a6c state=0x0e4480c0 -> case_10,case_4
+      case_10 @0x100ab0 state=0x39feefd0 -> case_6,case_5
+      case_11 @0x100af8 state=0x566a5229 -> case_14
+      case_12 @0x100b1c state=0x915bd224 -> case_1,case_13
+      case_13 @0x100b58 state=0x64f461d0 -> case_9
+      case_14 @0x100b98 state=0xd2937711 -> - +RET
+    CC: clean=11 fla(Ghidra)=21 recovered=6 source(dp+1)=5
+    dong: state 14/14 dung case ; canh 17/17 nam trong do thi ; canh khoi phuc chua quan sat = 2
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.117s meet_iters=2
+
+### validate_license__str_bcf_fla (build/combo/libvalidate_license__str_bcf_fla.so) ham phan tich=FUN_001007e0
+    dispatcher=0x1008f4 sreg=w8 state0=0xd29376d0 cases=29 default_states=0 unmapped=0
+      case_0  @0x100968 state=0x35f33404 -> case_28
+      case_1  @0x1009b4 state=0x6c9f0e65 -> case_0
+      case_2  @0x1009f8 state=0x2db13180 -> case_11
+      case_3  @0x100a90 state=0x4dbd97ae -> case_13,case_17
+      case_4  @0x100b2c state=0x3e427d1f -> case_26
+      case_5  @0x100bcc state=0x70daa89b -> case_14,case_27
+      case_6  @0x100c10 state=0x1970769d -> case_18,case_20
+      case_7  @0x100c40 state=0x41c7ec10 -> case_5
+      case_8  @0x100c50 state=0x3386bcfc -> case_0
+      case_9  @0x100c60 state=0x6a9888fa -> case_8
+      case_10 @0x100d38 state=0x3afa6fe2 -> case_21
+      case_11 @0x100db8 state=0x6d472c67 -> case_12,case_7
+      case_12 @0x100df4 state=0x1a58a5d5 -> case_8,case_9
+      case_13 @0x100e24 state=0x436fcbb7 -> case_10,case_21
+      case_14 @0x100ed0 state=0xb6d6c3c1 -> case_6,case_16
+      case_15 @0x100f5c state=0x09d96d56 -> case_2,case_11
+      case_16 @0x100fbc state=0x9f64a383 -> case_4,case_26
+      case_17 @0x10101c state=0xfdd0424b -> case_15,case_24
+      case_18 @0x101074 state=0x14d8970c -> case_19
+      case_19 @0x1010ac state=0xc111363f -> case_0
+      case_20 @0x1010c8 state=0xa1180f9e -> case_18
+      case_21 @0x10119c state=0x91c5c03a -> case_28
+      case_22 @0x1011c0 state=0xd29376d0 -> case_3,case_25
+      case_23 @0x1011f0 state=0x0323332e -> case_1
+      case_24 @0x10126c state=0x0eecc226 -> case_23,case_1
+      case_25 @0x1012b0 state=0xaaf708c5 -> case_3
+      case_26 @0x1012e0 state=0xba574e7f -> case_19
+      case_27 @0x101300 state=0xea0c48c3 -> case_5
+      case_28 @0x101344 state=0xa9c4fe86 -> - +RET
+    CC: clean=11 fla(Ghidra)=42 recovered=13 source(dp+1)=5
+    dong: state 26/26 dung case ; canh 29/29 nam trong do thi ; canh khoi phuc chua quan sat = 11
+    tuong duong fla==clean: 40/40  emu status={'ret': 40}  t=0.472s meet_iters=3
+
+[doi chung am] quet moi ham >=10 lenh trong cac .so KHONG co CFF:
+    libcheck_password_clean.so                 ham=1 dispatcher=0
+    libcheck_password_str.so                   ham=1 dispatcher=0
+    liblog_event_clean.so                      ham=1 dispatcher=0
+    liblog_event_str.so                        ham=1 dispatcher=0
+    libclassify_number_clean.so                ham=1 dispatcher=0
+    libclassify_number_bcf.so                  ham=1 dispatcher=0
+    libsum_digits_checksum_clean.so            ham=1 dispatcher=0
+    libsum_digits_checksum_bcf.so              ham=1 dispatcher=0
+    libvending_fsm_clean.so                    ham=1 dispatcher=0
+    libvalidate_license_clean.so               ham=1 dispatcher=0
+    libvalidate_license_str.so                 ham=1 dispatcher=0
+    libvalidate_license_bcf.so                 ham=1 dispatcher=0
+    libvalidate_license_combo.so               ham=1 dispatcher=0
+    libhardneg_O2.so                           ham=2 dispatcher=0
+    libcheck_password__bcf.so                  ham=1 dispatcher=0
+    libcheck_password__str.so                  ham=1 dispatcher=0
+    libcheck_password__str_bcf.so              ham=1 dispatcher=0
+    liblog_event__bcf.so                       ham=1 dispatcher=0
+    liblog_event__str.so                       ham=1 dispatcher=0
+    liblog_event__str_bcf.so                   ham=1 dispatcher=0
+    libvalidate_license__bcf.so                ham=1 dispatcher=0
+    libvalidate_license__str.so                ham=1 dispatcher=0
+    libvalidate_license__str_bcf.so            ham=1 dispatcher=0
+
+================================================================================================
+[BANG CFF]  n = 16 mau co CFF
+  ham                         case  state  canh  CCclean    CCfla  CCrec  CCsrc  state_dyn   edge_dyn   equiv
+  vending_fsm_fla               11     12    19        6       20      9      7      12/12      17/17   40/40
+  classify_number_fla           11     11    14        1       14      5      5      11/11      14/14   40/40
+  sum_digits_checksum_fla        3      3     3        3        3      2      2        3/3        3/3   40/40
+  validate_license_fla          15     15    19       11       21      6      5      14/14      17/17   40/40
+  check_password__fla            4      4     4        1        6      2      2        4/4        4/4   40/40
+  check_password__str_fla       10     10    13        1       14      5      2      10/10      10/10   40/40
+  check_password__bcf_fla        4      4     4        1        6      2      2        4/4        4/4   40/40
+  check_password__str_bcf_fla    10     10    13        1       14      5      2      10/10      10/10   40/40
+  log_event__fla                 6      6     9        1       14      5      6        6/6        9/9   40/40
+  log_event__str_fla            18     18    27        1       31     11      6      18/18      21/21   40/40
+  log_event__bcf_fla             6      6     9        1       14      5      6        6/6        9/9   40/40
+  log_event__str_bcf_fla        18     18    27        1       31     11      6      18/18      21/21   40/40
+  validate_license__fla         15     15    19       11       21      6      5      14/14      17/17   40/40
+  validate_license__str_fla     29     29    40       11       42     13      5      26/26      29/29   40/40
+  validate_license__bcf_fla     15     15    19       11       21      6      5      14/14      17/17   40/40
+  validate_license__str_bcf_fla    29     29    40       11       42     13      5      26/26      29/29   40/40
+  khoi phuc dispatcher: 16/16 ; state dong dung: 196/196 ; canh dong co trong do thi: 231/231 ; unresolved paths: 0
+  doi chung am: 0 dispatcher CAU TRUC / 24 ham trong 23 .so khong CFF ; trong do co chu ky DefaultCase-gia O-MVLL = 0 (=> bao nham 'CFF O-MVLL')
+  chu ky DefaultCase-gia tren mau CFF: 16/16
+  tuong duong hanh vi (ret + doi so chuoi cua moi call libc) tong: 640/640
+  runtime tong = 64.3s
+================================================================================================

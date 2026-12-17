@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-cc_eval.py --- Tuan 9 (W9.1) --- O-MVLL ControlFlowBreaking: Cyclomatic Complexity eval
-Ghidra PyGhidra script (CPython 3). Dat tai corpus/ghidra_scripts/.
+cc_eval.py --- O-MVLL ControlFlowBreaking: Cyclomatic Complexity eval
+Ghidra PyGhidra script (CPython 3). Dat tai tool/ (chay tu thu muc corpus/).
 
-Chay tu ./corpus/ (macOS, qua venv pyghidra):
-    Single:  python ghidra_scripts/cc_eval.py single <bcf.so> <func>  [--clean <clean.so>]
-    Eval:    python ghidra_scripts/cc_eval.py eval \
+Chay tu thu muc corpus/ cua repo (macOS, qua venv pyghidra):
+    Single:  python ../tool/cc_eval.py single <bcf.so> <func>  [--clean <clean.so>]
+    Eval:    python ../tool/cc_eval.py eval \
                  --dir . --manifest manifest.json --gt bcf_ground_truth.json
 
 === MUC TIEU (research Bang 8.1, hang M2 CFBreaking) ===
@@ -60,7 +60,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-# Tai dung nguyen xi khung mo file + dinh vi wrapper cua Tuan 8.
+# Tai su dung cach mo file va dinh vi wrapper cua deob_cfbreak.
 import deob_cfbreak as CF
 
 IMAGE_BASE = 0x00100000   # khung headless dung base nay (nhu deob_cfbreak/eval)
@@ -304,7 +304,7 @@ def eval_corpus(corpus_dir, manifest_path, gt_path=None):
 
     sep = "=" * 92
     print(sep)
-    print("[cc_eval] CYCLOMATIC COMPLEXITY --- Tuan 9 W9.1")
+    print("[cc_eval] CYCLOMATIC COMPLEXITY")
     print("  CC = E - N + 2  (McCabe, P=1).  BasicBlockModel cua Ghidra.")
     print("  BCF files: %d" % len(bcf_list))
     print(sep)

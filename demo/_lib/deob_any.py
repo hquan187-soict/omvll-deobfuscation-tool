@@ -3,7 +3,7 @@
 deob_any.py -- chạy công cụ giảm rối (StringEncoding + ControlFlowBreaking) trên 1 file .so bất kỳ,
 ghi kết quả vào một project Ghidra được GIỮ LẠI để mở xem trong GUI.
 
-Dùng:  DEMO_SCRIPTS=<.../corpus/ghidra_scripts> python deob_any.py <file.so> <thư_mục_ra> [auto|strings|bcf]
+Dùng:  python demo/_lib/deob_any.py <file.so> <thư_mục_ra> [auto|strings|bcf]
 
 Không viết lại thuật toán: chỉ gọi lại các hàm của tool gốc
   detect_omvll.scan_function   (phát hiện hàm có StringEncoding)
@@ -21,7 +21,9 @@ if len(sys.argv) < 3:
 SO = os.path.abspath(sys.argv[1])
 OUT = os.path.abspath(sys.argv[2])
 MODE = sys.argv[3] if len(sys.argv) > 3 else "auto"
-SCRIPTS = os.environ.get("DEMO_SCRIPTS") or os.path.expanduser("./corpus/ghidra_scripts")
+SCRIPTS = os.environ.get("DEMO_SCRIPTS") or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tool")
+)
 sys.path.insert(0, SCRIPTS)
 
 import deob_strings as DS
