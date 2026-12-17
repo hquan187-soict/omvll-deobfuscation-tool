@@ -409,6 +409,16 @@ def analyze_strings(flat, program, func):
         la = rec["ldr"]; buf = None
         for ins in instrs:
             if ins.getAddress().getOffset() < la.getOffset(): continue
+            # Tuan 10 (B4 phat hien, w10b4_emu_v3.log): dung o ranh gioi stub. Stub ket thuc bang
+            # `b <shared-store>` (store register-indirect dung chung) -> quet tiep theo DIA CHI se vo
+            # nham store cua stub KHAC (3 chuoi log_event gan sai 0x108be0). Qua call/jump/ret -> None.
+            ft = ins.getFlowType()
+            if ins.getAddress() != la and (ft.isCall() or ft.isTerminal() or
+                                           (ft.isJump() and ft.isUnConditional())): break
+            # Lot vao CODE DUNG CHUNG (lenh la dich nhay tu noi khac = diem hop luong): ref .bss Ghidra gan
+            # tren store o day chi dung cho 1 path (vd [WARN] roi xuong block store chung 0x100900).
+            if ins.getAddress() != la and any(r.getReferenceType().isJump() for r in
+                    program.getReferenceManager().getReferencesTo(ins.getAddress())): break
             if not NEON_STR.match(ins.toString()): continue
             for r in ins.getReferencesFrom():
                 if in_bss(r.getToAddress()): buf = r.getToAddress(); break
