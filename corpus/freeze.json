@@ -1,0 +1,50 @@
+{
+ "frozen_utc": "2026-12-17T03:05:43Z",
+ "tool_version": "1.1-wC",
+ "toolchain": {
+  "ghidra": "12.1.3",
+  "pyghidra": "3.1.0",
+  "python": "Python 3.14.4",
+  "omvll": "1.9.1",
+  "ndk": "29.0.14206865",
+  "target": "aarch64-linux-android24",
+  "opt": "-O2"
+ },
+ "samples": {
+  "libcheck_password_clean.so": "2b020a9c16145fb155d41268e26bab919cf49bb4bedd11a4667f9c695537e76f",
+  "libcheck_password_str.so": "8e7be94b305b883b13ee60610ec93d3b95b2d51ce7af53822e179c8762854a3f",
+  "libclassify_number_bcf.so": "e7c65d5345b26b76dbbaaec00b63ddc3947807d7cf0102cb74539bc9cf681bbf",
+  "libclassify_number_clean.so": "cd35288cbda7cf1dcfa3751cacf94c28e640f0486db25597912522cb0282d931",
+  "libclassify_number_fla.so": "11cd8d43652d61b9bb6d110567a09adcbebee5f376f9d08b8c102c4a98c13740",
+  "libhardneg_O2.so": "41aa3d8d4466280aaa38b874abfccbb880a1fca5f42e1de9c0dc2f92083dfd51",
+  "libhardneg_O3.so": "41aa3d8d4466280aaa38b874abfccbb880a1fca5f42e1de9c0dc2f92083dfd51",
+  "liblog_event_clean.so": "be6972adb2529f6b50e1dc139eecfd62d0f9d86038ca8b78b300f6b38d298348",
+  "liblog_event_str.so": "0b7c1c3ce70f76edf6a89c454780d191163ededfa8b47f50e624359130a2cada",
+  "libsum_digits_checksum_bcf.so": "579b171c7b1c2f31cac1c3d4eb4f47618bb5cc7f56814b0545ccd976ca7ccf9e",
+  "libsum_digits_checksum_clean.so": "5d7e8d2cc376a8b4dd5756d473a485590ffdfea3f8e8e5891b07196898a9cf10",
+  "libsum_digits_checksum_fla.so": "d3a3d408f6f985a0fed4778153862e08ccd65090f358e5c1c57c95eb682df610",
+  "libvalidate_license_bcf.so": "2ce8be88a505063f41d55f532ba870d3f775db03fe1c73eff514e6df1b5819df",
+  "libvalidate_license_clean.so": "96ce18376d47d92b64e064ce18ede6a8ec83b8b3b2fe39e25ed7e6f1e75f3332",
+  "libvalidate_license_combo.so": "12d656b553219cf526267f1b6acea6a7277ee21a3c8a6f1e1695fa4c70de340c",
+  "libvalidate_license_fla.so": "4b6265b8036a9072b9723865849e99bf66b545af3f7a9ecc7956eb4e7613ed19",
+  "libvalidate_license_str.so": "384b1417e050ea780623c35722f786b6cd3fe2f6947a7cf6808b4544ccfa5cbb",
+  "libvending_fsm_clean.so": "9ff4e31a584757f412625816c51d424bddcfc21e2c53f79efa8fb7cf899cfa72",
+  "libvending_fsm_fla.so": "6a6281052a55995dd976e1c433cf1037f16d8b9958d45fb68e7837b3652e9e96"
+ },
+ "scripts": {
+  "ghidra_scripts/deob_main.py": "dd159aebe89715e0f53e6b5aac84e4a92e332186b47e97e45e5ec7258f6f5f00",
+  "ghidra_scripts/deob_strings.py": "ea7e1eb5d851006200dd06dc466224b8ff16b8d4093cfe45bc7787b2ed5c7691",
+  "ghidra_scripts/deob_cfbreak.py": "5a3e3d772cae9e6024ce59c4f30f95e9afbbf3fa93573c6b84a6704fff606778",
+  "ghidra_scripts/deob_cff.py": "a5bb65ce29dd6db4d0b8af630f1b3b2dc0a82b6a13f58e5a25d7840eebf23509",
+  "ghidra_scripts/detect_omvll.py": "b5c24ff92ae2ff7b5d660f02a63d661975bf51da67cd9074940b67d9e718bd01",
+  "ghidra_scripts/w10_emu_neon.py": "fb6cc343ce49558f23f03db394bfaebffe8257d6abc290d41babd1cba6e77a66",
+  "ghidra_scripts/cc_eval.py": "348c625e8e06658b488346e296a661334db1a40aff9282424b664dcb8190adec",
+  "ghidra_scripts/w6_eval.py": "eefb1e675c685eb921ec64b4a9c9ab5caabe35201900982df3254015c161688e",
+  "ghidra_scripts/wC_eval.py": "52f73b749ca39e4b7fc389ef44b6cbfc1f271ff48c27a17d62d5bf5ac593e5c9"
+ },
+ "eval_log": [
+  "w12_eval.log",
+  "wC_eval.log",
+  "wC_deob_main_eval.log"
+ ]
+}

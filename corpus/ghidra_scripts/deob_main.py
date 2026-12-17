@@ -14,10 +14,13 @@ import deob_cfbreak as CB
 import detect_omvll as DT
 import cc_eval as CC
 import w10_emu_neon as E
+import deob_cff as CF
 from w6_eval import CLASS, norm, is_prefix, wilson
 
 COMBO = [("validate_license", "build/libvalidate_license_combo.so", "validate_license_combo",
-          ["StringEncoding", "ControlFlowBreaking"])]
+          ["StringEncoding", "ControlFlowBreaking"])] + \
+        [(fn, "build/lib%s_fla.so" % fn, "%s_fla" % fn, ["ControlFlowFlattening"])        # Tuan C
+         for fn in ("vending_fsm", "classify_number", "sum_digits_checksum", "validate_license")]
 
 def detect(flat, program):
     s1 = DT.check_S1(program); funcs = []
@@ -83,6 +86,19 @@ def run(flat, program, entry=None, use_emu=True, annotate=True, log=print):
         for f in list(d["detected"]) + list(real_of.values()):
             if f.getEntryPoint().getOffset() not in seen:
                 seen.add(f.getEntryPoint().getOffset()); targets.append(f)
+    # [3b] CFF (Tuan C): O-MVLL chay StringEncoding -> CFF -> BCF, nen sau khi go BCF thi khoi phuc
+    # may trang thai CFF (chi annotate, khong doi dia chi code -> buoc chuoi phia sau khong bi anh huong).
+    cff_scope = targets if entry else [f for f in program.getFunctionManager().getFunctions(True)
+        if not f.isThunk() and not f.isExternal() and len(list(program.getListing().getInstructions(f.getBody(), True))) >= 10]
+    out["cff"] = []
+    for f in cff_scope:
+        r = CF.analyze(flat, program, f)
+        if r is None or "error" in r or not r["cases"]: continue
+        if annotate: CF.annotate(flat, program, f, r)
+        out["cff"].append({"func": f.getName(), "cases": len(r["cases"]), "edges": sum(len(v) for v in r["edges"].values()),
+                           "fake_default": bool(r["default_blocks"]), "cc": CF.recovered_cc(r)["cc"]})
+        log("[3b] CFF %s: dispatcher@0x%x state=%s cases=%d fake_default=%s CC_rec=%d" % (f.getName(), r["head"], r["sreg"],
+            len(r["cases"]), bool(r["default_blocks"]), CF.recovered_cc(r)["cc"]))
     # [4] strings + [5] B4
     out["recovered"], out["b4"] = [], collections.Counter()
     for f in targets:
@@ -97,8 +113,8 @@ def run(flat, program, entry=None, use_emu=True, annotate=True, log=print):
         via = "/".join(x for x in (r.get("buf_via"), r.get("text_via"), r.get("call_via") and "call:B4") if x)
         log('    "%s"  buf=%s%s  call=%s(%s)  B4=%s' % (D.esc(r["plain"]), r["buf"], " (%s)" % via if via else "",
             r.get("callee") or "-", r.get("callsite") or "-", r.get("b4", "-")))
-    log("[SUMMARY] detect=%s wrappers=%d/%d strings=%d buf=%d/%d time=%.2fs"
-        % (out["detect"], out["resolved"], out["wrappers"], len(out["recovered"]),
+    log("[SUMMARY] detect=%s wrappers=%d/%d cff=%d strings=%d buf=%d/%d time=%.2fs"
+        % (out["detect"], out["resolved"], out["wrappers"], len(out["cff"]), len(out["recovered"]),
            sum(1 for r in out["recovered"] if r["buf"] is not None), len(out["recovered"]), out["time_s"]))
     return out
 
@@ -141,12 +157,13 @@ def evaluate():
                      "tp": tp, "fp": len(rn) - tp, "buf": sum(1 for r in out["recovered"] if r["buf"] is not None),
                      "buf_b4": sum(1 for r in out["recovered"] if r.get("buf_via") == "B4-emu"),
                      "call": sum(1 for r in out["recovered"] if r.get("callsite") is not None),
-                     "b4": dict(out["b4"]), "abl_no_cf": abl, "t": round(out["time_s"], 2), "sha256": sha256(so)})
+                     "b4": dict(out["b4"]), "abl_no_cf": abl, "cff": out["cff"], "t": round(out["time_s"], 2), "sha256": sha256(so)})
     # ---------- bang so lieu ----------
     print("\n" + "=" * 96); print("[BANG 1] theo bien the (n = %d .so)" % len(rows))
-    print("  %-26s %-9s %-8s %-7s %-5s %-4s %-7s %-6s %-6s" % ("variant", "detect", "wrap", "str", "FP", "buf", "buf_B4", "call", "t(s)"))
+    print("  %-26s %-9s %-8s %-5s %-7s %-5s %-4s %-7s %-6s %-6s" % ("variant", "detect", "wrap", "cff", "str", "FP", "buf", "buf_B4", "call", "t(s)"))
     for r in rows:
-        print("  %-26s %-9s %-8s %-7s %-5d %-4d %-7d %-6d %-6.2f" % (r["id"], r["detect"], "%d/%d" % (r["resolved"], r["wrappers"]),
+        print("  %-26s %-9s %-8s %-5s %-7s %-5d %-4d %-7d %-6d %-6.2f" % (r["id"], r["detect"], "%d/%d" % (r["resolved"], r["wrappers"]),
+              ",".join(str(c["cases"]) for c in r["cff"]) or "-",
               "%d" % r["rec"], r["fp"], r["buf"], r["buf_b4"], r["call"], r["t"]))
     print("\n[BANG 2] tung chuoi GT (static truoc B4 -> sau B4)")
     for vid, g, cls, s0, s1 in per_str:
@@ -166,12 +183,16 @@ def evaluate():
     tpn = sum(r["tp"] for r in rows); fpn = sum(r["fp"] for r in rows)
     print("  precision chuoi (moi bien the) = %d/%d  FP=%d" % (tpn, tpn + fpn, fpn))
     se = [r for r in rows if "StringEncoding" in r["techs"]]; bo = [r for r in obf if r not in se]
-    print("  detector (chi dau StringEncoding, Tuan 7'): co StringEncoding DETECTED %d/%d ; chi-BCF DETECTED %d/%d"
+    print("  detector (chi dau StringEncoding, Tuan 7'): co StringEncoding DETECTED %d/%d ; khong-StringEncoding (BCF/CFF) DETECTED %d/%d"
           " (ngoai thiet ke) ; clean CLEAN %d/%d" % (sum(1 for r in se if r["detect"] == "DETECTED"), len(se),
           sum(1 for r in bo if r["detect"] == "DETECTED"), len(bo), sum(1 for r in cln if r["detect"] == "CLEAN"), len(cln)))
-    print("  muc file 'co O-MVLL' = detector DETECTED HOAC wrapper CFBreak>0: obf %d/%d ; clean bao nham %d/%d"
-          % (sum(1 for r in obf if r["detect"] == "DETECTED" or r["wrappers"] > 0), len(obf),
-             sum(1 for r in cln if r["detect"] == "DETECTED" or r["wrappers"] > 0), len(cln)))
+    print("  muc file 'co O-MVLL' = detector DETECTED HOAC wrapper CFBreak>0 HOAC dispatcher CFF: obf %d/%d ; clean bao nham %d/%d"
+          % (sum(1 for r in obf if r["detect"] == "DETECTED" or r["wrappers"] > 0 or r["cff"]), len(obf),
+             sum(1 for r in cln if r["detect"] == "DETECTED" or r["wrappers"] > 0 or r["cff"]), len(cln)))
+    ff = [r for r in rows if "ControlFlowFlattening" in r["techs"]]; nf = [r for r in rows if r not in ff]
+    print("  CFF: khoi phuc dispatcher %d/%d mau _fla (co DefaultCase-gia %d) ; dispatcher tren %d .so khong CFF = %d"
+          % (sum(1 for r in ff if r["cff"]), len(ff), sum(1 for r in ff if r["cff"] and r["cff"][0]["fake_default"]),
+             len(nf), sum(len(r["cff"]) for r in nf)))
     cfs = [r for r in rows if "ControlFlowBreaking" in r["techs"]]
     print("  cfbreak: wrapper resolve %d/%d tren %d mau co CFBreak ; wrapper tren clean = %d" %
           (sum(r["resolved"] for r in cfs), sum(r["wrappers"] for r in cfs), len(cfs), sum(r["wrappers"] for r in cln)))
