@@ -1,0 +1,11 @@
+venv/
+omvll/
+external/
+demo/samples/
+demo/output/
+*.so_ghidra/
+*.gpr
+*.rep/
+__pycache__/
+.DS_Store
+freeze_*.tgz

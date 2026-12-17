@@ -1,0 +1,109 @@
+{
+  "corpus_version": "1.1",
+  "generated_at": "2026-10-21T04:03:29.004133+00:00",
+  "updated_at": "2026-11-24T16:15:00+00:00",
+  "scope_note": "Tuan 2: _clean + _str. Tuan 7': +3 _bcf (ControlFlowBreaking). _fla/_combo khai bao o planned_variants, sinh o Tuan 9.",
+  "toolchain": {
+    "ndk": "29.0.14206865",
+    "omvll": "1.9.1",
+    "target": "aarch64-linux-android24",
+    "opt": "-O2",
+    "clang": "NDK r29 clang-21 (ad-hoc signed, Tuan 1)"
+  },
+  "functions": [
+    {
+      "name": "check_password",
+      "source": "src/check_password.c",
+      "entry_symbol": "check_password",
+      "intended_techniques": ["StringEncoding"],
+      "ground_truth": {
+        "strings": ["S3cr3t_P@ss_2026","Access granted\n","Access denied\n"],
+        "control_flow": {"source_decision_points":1,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"check_password_clean","so":"build/libcheck_password_clean.so","techniques":[],"sha256":"2b020a9c16145fb155d41268e26bab919cf49bb4bedd11a4667f9c695537e76f","size_bytes":5520},
+        {"id":"check_password_str","so":"build/libcheck_password_str.so","techniques":["StringEncoding"],"config":"configs/check_password_str.py","sha256":"8e7be94b305b883b13ee60610ec93d3b95b2d51ce7af53822e179c8762854a3f","size_bytes":6432}
+      ],
+      "planned_variants": []
+    },
+    {
+      "name": "log_event",
+      "source": "src/log_event.c",
+      "entry_symbol": "log_event",
+      "intended_techniques": ["StringEncoding"],
+      "ground_truth": {
+        "strings": ["[DEBUG] ","[INFO] ","[WARN] ","[ERROR] ","[?] ","%s%s\n"],
+        "control_flow": {"source_decision_points":5,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"log_event_clean","so":"build/liblog_event_clean.so","techniques":[],"sha256":"be6972adb2529f6b50e1dc139eecfd62d0f9d86038ca8b78b300f6b38d298348","size_bytes":5416},
+        {"id":"log_event_str","so":"build/liblog_event_str.so","techniques":["StringEncoding"],"config":"configs/log_event_str.py","sha256":"0b7c1c3ce70f76edf6a89c454780d191163ededfa8b47f50e624359130a2cada","size_bytes":6816}
+      ],
+      "planned_variants": []
+    },
+    {
+      "name": "classify_number",
+      "source": "src/classify_number.c",
+      "entry_symbol": "classify_number",
+      "intended_techniques": ["ControlFlowBreaking"],
+      "ground_truth": {
+        "strings": [],
+        "control_flow": {"source_decision_points":4,"has_loop":false,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"classify_number_clean","so":"build/libclassify_number_clean.so","techniques":[],"sha256":"cd35288cbda7cf1dcfa3751cacf94c28e640f0486db25597912522cb0282d931","size_bytes":5120},
+        {"id":"classify_number_bcf","so":"build/libclassify_number_bcf.so","techniques":["ControlFlowBreaking"],"config":"configs/classify_number_bcf.py","sha256":"e7c65d5345b26b76dbbaaec00b63ddc3947807d7cf0102cb74539bc9cf681bbf","size_bytes":5288}
+      ],
+      "planned_variants": []
+    },
+    {
+      "name": "sum_digits_checksum",
+      "source": "src/sum_digits_checksum.c",
+      "entry_symbol": "sum_digits_checksum",
+      "intended_techniques": ["ControlFlowBreaking"],
+      "ground_truth": {
+        "strings": [],
+        "control_flow": {"source_decision_points":1,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"sum_digits_checksum_clean","so":"build/libsum_digits_checksum_clean.so","techniques":[],"sha256":"5d7e8d2cc376a8b4dd5756d473a485590ffdfea3f8e8e5891b07196898a9cf10","size_bytes":5144},
+        {"id":"sum_digits_checksum_bcf","so":"build/libsum_digits_checksum_bcf.so","techniques":["ControlFlowBreaking"],"config":"configs/sum_digits_checksum_bcf.py","sha256":"579b171c7b1c2f31cac1c3d4eb4f47618bb5cc7f56814b0545ccd976ca7ccf9e","size_bytes":5312}
+      ],
+      "planned_variants": []
+    },
+    {
+      "name": "vending_fsm",
+      "source": "src/vending_fsm.c",
+      "entry_symbol": "vending_fsm",
+      "intended_techniques": ["ControlFlowFlattening"],
+      "ground_truth": {
+        "strings": [],
+        "control_flow": {"source_decision_points":6,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"vending_fsm_clean","so":"build/libvending_fsm_clean.so","techniques":[],"sha256":"9ff4e31a584757f412625816c51d424bddcfc21e2c53f79efa8fb7cf899cfa72","size_bytes":5208}
+      ],
+      "planned_variants": [
+        {"id":"vending_fsm_fla","techniques":["ControlFlowFlattening"],"target_week":9}
+      ]
+    },
+    {
+      "name": "validate_license",
+      "source": "src/validate_license.c",
+      "entry_symbol": "validate_license",
+      "intended_techniques": ["StringEncoding","ControlFlowBreaking"],
+      "ground_truth": {
+        "strings": ["LIC-","HUST2026","bad prefix\n","too short\n","vendor mismatch\n","checksum fail\n","license ok\n"],
+        "control_flow": {"source_decision_points":4,"has_loop":true,"note":"source_decision_points = so diem quyet dinh o MA NGUON; so/vi tri nhanh GIA chot o eval bang diff CFG clean-vs-obf (Tuan 6-8)."}
+      },
+      "variants": [
+        {"id":"validate_license_clean","so":"build/libvalidate_license_clean.so","techniques":[],"sha256":"96ce18376d47d92b64e064ce18ede6a8ec83b8b3b2fe39e25ed7e6f1e75f3332","size_bytes":6192},
+        {"id":"validate_license_str","so":"build/libvalidate_license_str.so","techniques":["StringEncoding"],"config":"configs/validate_license_str.py","sha256":"384b1417e050ea780623c35722f786b6cd3fe2f6947a7cf6808b4544ccfa5cbb","size_bytes":8176},
+        {"id":"validate_license_bcf","so":"build/libvalidate_license_bcf.so","techniques":["ControlFlowBreaking"],"config":"configs/validate_license_bcf.py","sha256":"2ce8be88a505063f41d55f532ba870d3f775db03fe1c73eff514e6df1b5819df","size_bytes":6360}
+      ],
+      "planned_variants": [
+        {"id":"validate_license_combo","techniques":["StringEncoding","ControlFlowBreaking"],"target_week":9}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "tool": "cfg_diff.py",
+  "version": "1.0",
+  "obfuscator": "O-MVLL v1.9.1  ControlFlowBreaking (default config)",
+  "corpus_dir": "corpus",
+  "manifest": "corpus/manifest.json",
+  "summary": {
+    "functions_analysed": 3,
+    "all_code_matches": false,
+    "unique_fake_prologues": 1,
+    "prologue_is_hardcoded_template": true
+  },
+  "ground_truth": [
+    {
+      "function": "classify_number",
+      "clean_so": "libclassify_number_clean.so",
+      "bcf_so": "libclassify_number_bcf.so",
+      "clean": {
+        "address": "0x598",
+        "size": 56
+      },
+      "clone": {
+        "symbol": "classify_number.1",
+        "address": "0x5b8",
+        "size": 88,
+        "bind": "STB_LOCAL"
+      },
+      "wrapper": {
+        "address": "0x610",
+        "size": 32,
+        "bind": "STB_GLOBAL",
+        "mechanism": "stack_indirection",
+        "raw_hex": "1f2003d528fdff10e80f1ff808810091e80700f9e10740f9ff43009120001fd6",
+        "instructions": [
+          "0x610: d503201f",
+          "0x614: 10fffd28",
+          "0x618: f81f0fe8",
+          "0x61c: 91008108",
+          "0x620: f90007e8",
+          "0x624: f94007e1",
+          "0x628: 910043ff",
+          "0x62c: d61f0020"
+        ],
+        "nop": true,
+        "adr_target": "0x5b8",
+        "adr_reg": "x8",
+        "prologue_size": 32,
+        "add_detail": "add x8, x8, #0x20",
+        "br_reg": "x1"
+      },
+      "real_entry": "0x5d8",
+      "fake_prologue": {
+        "offset": "0x5b8",
+        "size": 32,
+        "bytes_hex": "10000010200c40f94100005820023fd64100005860063fd6f1fff2a2f8ffe2c2",
+        "words": [
+          "0x10000010",
+          "0xf9400c20",
+          "0x58000041",
+          "0xd63f0220",
+          "0x58000041",
+          "0xd63f0660",
+          "0xa2f2fff1",
+          "0xc2e2fff8"
+        ]
+      },
+      "code_comparison": {
+        "clean_code_size": 56,
+        "real_code_size": 56,
+        "compared_bytes": 56,
+        "bytes_identical": true
+      },
+      "overhead": {
+        "wrapper_bytes": 32,
+        "fake_prologue_bytes": 32,
+        "total_code_added": 64,
+        "file_size_clean": 5120,
+        "file_size_bcf": 5288,
+        "file_delta_bytes": 168
+      }
+    },
+    {
+      "function": "sum_digits_checksum",
+      "clean_so": "libsum_digits_checksum_clean.so",
+      "bcf_so": "libsum_digits_checksum_bcf.so",
+      "clean": {
+        "address": "0x5a0",
+        "size": 56
+      },
+      "clone": {
+        "symbol": "sum_digits_checksum.1",
+        "address": "0x5c0",
+        "size": 88,
+        "bind": "STB_LOCAL"
+      },
+      "wrapper": {
+        "address": "0x618",
+        "size": 32,
+        "bind": "STB_GLOBAL",
+        "mechanism": "stack_indirection",
+        "raw_hex": "1f2003d528fdff10e80f1ff808810091e80700f9e20740f9ff43009140001fd6",
+        "instructions": [
+          "0x618: d503201f",
+          "0x61c: 10fffd28",
+          "0x620: f81f0fe8",
+          "0x624: 91008108",
+          "0x628: f90007e8",
+          "0x62c: f94007e2",
+          "0x630: 910043ff",
+          "0x634: d61f0040"
+        ],
+        "nop": true,
+        "adr_target": "0x5c0",
+        "adr_reg": "x8",
+        "prologue_size": 32,
+        "add_detail": "add x8, x8, #0x20",
+        "br_reg": "x2"
+      },
+      "real_entry": "0x5e0",
+      "fake_prologue": {
+        "offset": "0x5c0",
+        "size": 32,
+        "bytes_hex": "10000010200c40f94100005820023fd64100005860063fd6f1fff2a2f8ffe2c2",
+        "words": [
+          "0x10000010",
+          "0xf9400c20",
+          "0x58000041",
+          "0xd63f0220",
+          "0x58000041",
+          "0xd63f0660",
+          "0xa2f2fff1",
+          "0xc2e2fff8"
+        ]
+      },
+      "code_comparison": {
+        "clean_code_size": 56,
+        "real_code_size": 56,
+        "compared_bytes": 56,
+        "bytes_identical": true
+      },
+      "overhead": {
+        "wrapper_bytes": 32,
+        "fake_prologue_bytes": 32,
+        "total_code_added": 64,
+        "file_size_clean": 5144,
+        "file_size_bcf": 5312,
+        "file_delta_bytes": 168
+      }
+    },
+    {
+      "function": "validate_license",
+      "clean_so": "libvalidate_license_clean.so",
+      "bcf_so": "libvalidate_license_bcf.so",
+      "clean": {
+        "address": "0x6e8",
+        "size": 472
+      },
+      "clone": {
+        "symbol": "validate_license.7",
+        "address": "0x708",
+        "size": 504,
+        "bind": "STB_LOCAL"
+      },
+      "wrapper": {
+        "address": "0x900",
+        "size": 32,
+        "bind": "STB_GLOBAL",
+        "mechanism": "stack_indirection",
+        "raw_hex": "1f2003d528f0ff10e80f1ff808810091e80700f9e10740f9ff43009120001fd6",
+        "instructions": [
+          "0x900: d503201f",
+          "0x904: 10fff028",
+          "0x908: f81f0fe8",
+          "0x90c: 91008108",
+          "0x910: f90007e8",
+          "0x914: f94007e1",
+          "0x918: 910043ff",
+          "0x91c: d61f0020"
+        ],
+        "nop": true,
+        "adr_target": "0x708",
+        "adr_reg": "x8",
+        "prologue_size": 32,
+        "add_detail": "add x8, x8, #0x20",
+        "br_reg": "x1"
+      },
+      "real_entry": "0x728",
+      "fake_prologue": {
+        "offset": "0x708",
+        "size": 32,
+        "bytes_hex": "10000010200c40f94100005820023fd64100005860063fd6f1fff2a2f8ffe2c2",
+        "words": [
+          "0x10000010",
+          "0xf9400c20",
+          "0x58000041",
+          "0xd63f0220",
+          "0x58000041",
+          "0xd63f0660",
+          "0xa2f2fff1",
+          "0xc2e2fff8"
+        ]
+      },
+      "code_comparison": {
+        "clean_code_size": 472,
+        "real_code_size": 472,
+        "compared_bytes": 472,
+        "bytes_identical": false,
+        "diff_summary": {
+          "total_insn_diffs": 9,
+          "bl_offset_shifts": 4,
+          "adr_fixups": 1,
+          "backend_reoptimised": 4,
+          "bl_shift_uniform": true,
+          "bl_shift_delta": "+8 words (+32 bytes = prologue_size)"
+        },
+        "bl_shifts": [
+          {
+            "insn_index": 7,
+            "delta_words": 8,
+            "clean": "0x94000083",
+            "bcf": "0x9400008b"
+          },
+          {
+            "insn_index": 14,
+            "delta_words": 8,
+            "clean": "0x94000080",
+            "bcf": "0x94000088"
+          },
+          {
+            "insn_index": 25,
+            "delta_words": 8,
+            "clean": "0x94000079",
+            "bcf": "0x94000081"
+          },
+          {
+            "insn_index": 113,
+            "delta_words": 8,
+            "clean": "0x94000025",
+            "bcf": "0x9400002d"
+          }
+        ],
+        "adr_fixups": [
+          {
+            "insn_index": 4,
+            "clean": "0x50fff261",
+            "bcf": "0x50fff061"
+          }
+        ],
+        "reoptimised": [
+          {
+            "insn_index": 91,
+            "clean": "0xcb08028a",
+            "bcf": "0x8b08026a"
+          },
+          {
+            "insn_index": 92,
+            "clean": "0x8b080268",
+            "bcf": "0xcb080288"
+          },
+          {
+            "insn_index": 93,
+            "clean": "0x3840150b",
+            "bcf": "0x3840154b"
+          },
+          {
+            "insn_index": 94,
+            "clean": "0xf100054a",
+            "bcf": "0xf1000508"
+          }
+        ]
+      },
+      "overhead": {
+        "wrapper_bytes": 32,
+        "fake_prologue_bytes": 32,
+        "total_code_added": 64,
+        "file_size_clean": 6192,
+        "file_size_bcf": 6360,
+        "file_delta_bytes": 168
+      }
+    }
+  ]
+}
