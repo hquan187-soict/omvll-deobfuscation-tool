@@ -38,11 +38,11 @@ Menu của `demo/demo_menu.command` cho phép chọn công cụ và mở Ghidra.
 
 ![Hàm có CFF trước khi gỡ rối](docs/images/ghidra_before.png)
 
-Trước khi gỡ rối, nhiều nhánh quay về cùng một dispatcher nên khó lần theo thứ tự thực thi.
+Đoạn decompile của Ghidra cho `FUN_001007e0` khi chưa chạy `odeob`. Các nhánh là chuỗi so sánh biến trạng thái `local_9c` với hằng số, còn đối số của `printf` chỉ là vùng nhớ chưa đặt tên `__unnamed_13`.
 
 ![Cùng hàm trong project đã chú thích](docs/images/ghidra_after.png)
 
-Khi mở project do `odeob` lưu, cùng hàm đó có chú thích ở dispatcher và từng case, kèm các nhãn `cff_case_N` và `s_<chuỗi>`.
+Cùng đoạn đó, decompile từ project do `odeob` lưu. Hàm có plate comment chỉ về wrapper, vùng đệm chuỗi được đặt nhãn theo nội dung đã giải mã (`s_bad_prefix_`, `s_checksum_fail_`). Trong Listing còn có comment ở dispatcher, từng case và nhãn `cff_case_N`.
 
 Đây là đoạn trích từ [log detect3](results/runs/20261217T035525Z_detect3.log).
 Địa chỉ `00101378` là wrapper của `validate_license`. Muốn xem phần thân hàm, hãy đến `001007e0`.
