@@ -29,7 +29,7 @@ Công cụ in kết quả ra Terminal và có thể lưu chú thích vào projec
 
 ## Tải bản phát hành
 
-Trên trang **Releases** của repo, chọn file theo hệ điều hành rồi giải nén.
+Trên trang [Releases](https://github.com/hquan187-soict/omvll-deobfuscation-tool/releases), chọn file theo hệ điều hành rồi giải nén.
 Mỗi bản có thư mục gốc `odeob-<version>/`. Dùng `SHA256SUMS` trong cùng bản phát hành để đối chiếu mã SHA-256.
 
 | File | Launcher |
@@ -41,7 +41,13 @@ Mỗi bản có thư mục gốc `odeob-<version>/`. Dùng `SHA256SUMS` trong c�
 ## Cài đặt
 
 `detect` và `deob` cần Python 3.10 trở lên, Ghidra 12.x và JDK 21 trở lên.
-Chạy các lệnh trong thư mục gốc sau khi giải nén hoặc clone repo.
+Chạy các lệnh trong thư mục gốc sau khi giải nén hoặc clone repo:
+
+```bash
+git clone https://github.com/hquan187-soict/omvll-deobfuscation-tool.git
+cd omvll-deobfuscation-tool
+```
+
 Nếu chỉ phân tích file có sẵn, có thể bỏ qua các dòng báo thiếu NDK và O-MVLL trong `doctor`.
 Graphviz chỉ cần khi vẽ CFG bằng `eval/plot_cfg.py`.
 
