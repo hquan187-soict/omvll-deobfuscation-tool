@@ -1,0 +1,131 @@
+{
+ "detect_report": {
+  "verdict": "O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening",
+  "techniques_found": [
+   "StringEncoding",
+   "ControlFlowBreaking",
+   "ControlFlowFlattening"
+  ],
+  "StringEncoding": {
+   "present": true,
+   "S1": [],
+   "functions": [
+    {
+     "func": "FUN_001007e0 (real code cua validate_license)",
+     "addr": "001007e0",
+     "indicators": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    }
+   ],
+   "suspect": []
+  },
+  "ControlFlowBreaking": {
+   "present": true,
+   "wrappers": [
+    {
+     "func": "validate_license",
+     "wrapper": "00101378",
+     "real_entry": "001007e0",
+     "note": null
+    }
+   ]
+  },
+  "ControlFlowFlattening": {
+   "present": true,
+   "functions": [
+    {
+     "func": "FUN_001007e0 (real code cua validate_license)",
+     "addr": "001007e0",
+     "dispatcher": "0x1008f4",
+     "dispatcher_copies": 4,
+     "state_reg": "w8",
+     "state0": "0xd29376d0",
+     "cases": 29,
+     "states": 29,
+     "transitions": 40,
+     "fake_default": true,
+     "cc_recovered": 13
+    }
+   ]
+  },
+  "time_s": 0.601
+ },
+ "techs": [
+  "StringEncoding",
+  "ControlFlowBreaking",
+  "ControlFlowFlattening"
+ ],
+ "wrappers": 1,
+ "resolved": 1,
+ "cff": [
+  {
+   "func": "FUN_001007e0",
+   "cases": 29,
+   "edges": 40,
+   "fake_default": true,
+   "cc": 13
+  }
+ ],
+ "time_s": 1.684525499935262,
+ "strings": [
+  {
+   "text": "bad prefix\n",
+   "buffer": "00109618",
+   "callsite": "001011a4",
+   "callee": "printf",
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "too short\n",
+   "buffer": "00109628",
+   "callsite": "001009bc",
+   "callee": "printf",
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "HUST2026",
+   "buffer": "00109638",
+   "callsite": null,
+   "callee": null,
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "license ok\n",
+   "buffer": "00109678",
+   "callsite": "001012e8",
+   "callee": "printf",
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "LIC-",
+   "buffer": "00109610",
+   "callsite": null,
+   "callee": null,
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "vendor mismatch\n",
+   "buffer": "00109650",
+   "callsite": "00100c54",
+   "callee": "printf",
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  },
+  {
+   "text": "checksum fail\n",
+   "buffer": "00109664",
+   "callsite": "00101078",
+   "callee": "printf",
+   "func": "FUN_001007e0",
+   "via": "CFF-emu"
+  }
+ ]
+}

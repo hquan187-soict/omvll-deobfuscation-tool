@@ -1,0 +1,56 @@
+[1] detect: O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening
+[2] cfbreak: wrappers=1 resolved=1  validate_license->001007e0
+[3b] CFF FUN_001007e0: dispatcher@0x1008f4 (4 ban sao) state=w8 cases=29 fake_default=True CC_rec=13
+[4b] CFF-emu FUN_001007e0: {'buf_added': 4, 'added': 3, 'callsite_added': 5}
+[4] strings on ['FUN_001007e0']:
+    "bad prefix\n"  buf=00109618 (CFF-emu/call:B4)  call=printf(001011a4)  B4=NOT-FOUND
+    "too short\n"  buf=00109628 (CFF-emu/CFF-emu/call:B4)  call=printf(001009bc)  B4=NOT-FOUND
+    "HUST2026"  buf=00109638 (CFF-emu)  call=-(-)  B4=NOT-FOUND
+    "license ok\n"  buf=00109678 (CFF-emu/call:B4)  call=printf(001012e8)  B4=NOT-FOUND
+    "LIC-"  buf=00109610 (CFF-emu/CFF-emu)  call=-(-)  B4=-
+    "vendor mismatch\n"  buf=00109650 (CFF-emu/CFF-emu/call:B4)  call=printf(00100c54)  B4=-
+    "checksum fail\n"  buf=00109664 (CFF-emu/CFF-emu/call:B4)  call=printf(00101078)  B4=-
+[SUMMARY] detect=O-MVLL: StringEncoding + ControlFlowBreaking + ControlFlowFlattening wrappers=1/1 cff=1 strings=7 buf=7/7 time=1.68s
+==============================================================================
+KET QUA GO ROI: samples/validate_license/libvalidate_license__str_bcf_fla.so
+  ky thuat phat hien: StringEncoding + ControlFlowBreaking + ControlFlowFlattening
+  [BCF] validate_license: wrapper @00101378 -> real code @001007e0 (da tao function + comment)
+  [CFF] FUN_001007e0: khoi phuc may trang thai (29 case):
+        dispatcher=0x1008f4 sreg=w8 state0=0xd29376d0 cases=29 default_states=0 unmapped=0
+          case_0  @0x100968 state=0x35f33404 -> case_28
+          case_1  @0x1009b4 state=0x6c9f0e65 -> case_0
+          case_2  @0x1009f8 state=0x2db13180 -> case_11
+          case_3  @0x100a90 state=0x4dbd97ae -> case_13,case_17
+          case_4  @0x100b2c state=0x3e427d1f -> case_26
+          case_5  @0x100bcc state=0x70daa89b -> case_14,case_27
+          case_6  @0x100c10 state=0x1970769d -> case_18,case_20
+          case_7  @0x100c40 state=0x41c7ec10 -> case_5
+          case_8  @0x100c50 state=0x3386bcfc -> case_0
+          case_9  @0x100c60 state=0x6a9888fa -> case_8
+          case_10 @0x100d38 state=0x3afa6fe2 -> case_21
+          case_11 @0x100db8 state=0x6d472c67 -> case_12,case_7
+          case_12 @0x100df4 state=0x1a58a5d5 -> case_8,case_9
+          case_13 @0x100e24 state=0x436fcbb7 -> case_10,case_21
+          case_14 @0x100ed0 state=0xb6d6c3c1 -> case_6,case_16
+          case_15 @0x100f5c state=0x09d96d56 -> case_2,case_11
+          case_16 @0x100fbc state=0x9f64a383 -> case_4,case_26
+          case_17 @0x10101c state=0xfdd0424b -> case_15,case_24
+          case_18 @0x101074 state=0x14d8970c -> case_19
+          case_19 @0x1010ac state=0xc111363f -> case_0
+          case_20 @0x1010c8 state=0xa1180f9e -> case_18
+          case_21 @0x10119c state=0x91c5c03a -> case_28
+          case_22 @0x1011c0 state=0xd29376d0 -> case_3,case_25
+          case_23 @0x1011f0 state=0x0323332e -> case_1
+          case_24 @0x10126c state=0x0eecc226 -> case_23,case_1
+          case_25 @0x1012b0 state=0xaaf708c5 -> case_3
+          case_26 @0x1012e0 state=0xba574e7f -> case_19
+          case_27 @0x101300 state=0xea0c48c3 -> case_5
+          case_28 @0x101344 state=0xa9c4fe86 -> - +RET
+  [STR] "bad prefix\n"  buffer=00109618  dung boi=printf@001011a4
+  [STR] "too short\n"  buffer=00109628  dung boi=printf@001009bc
+  [STR] "HUST2026"  buffer=00109638  dung boi=-@-
+  [STR] "license ok\n"  buffer=00109678  dung boi=printf@001012e8
+  [STR] "LIC-"  buffer=00109610  dung boi=-@-
+  [STR] "vendor mismatch\n"  buffer=00109650  dung boi=printf@00100c54
+  [STR] "checksum fail\n"  buffer=00109664  dung boi=printf@00101078
+[deob] JSON -> samples/validate_license/deob.json

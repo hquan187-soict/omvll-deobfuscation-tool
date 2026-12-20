@@ -22,7 +22,6 @@ demo/output/
 # Thu nghiem
 archive/
 ablation/
-samples/
 *.bak*
 freeze_*.tgz
 
@@ -41,4 +40,3 @@ results/runs/*
 # Tai lieu
 docs/*
 !docs/SPEC-*.md
-!docs/images/
