@@ -1,6 +1,6 @@
 # Demo: giảm rối mã native Android bị làm rối bằng O-MVLL
 
-Bộ launcher chạy bằng cách **bấm đúp** (macOS). Không cần nhớ lệnh.
+Các launcher `.command` chỉ dành cho macOS. Trên Linux và Windows, dùng [CLI](../README.md#cài-đặt).
 
 ## Cách chạy
 - Bấm đúp `demo_menu.command` để có menu chọn công cụ, hoặc bấm đúp trực tiếp file `.command` trong từng thư mục.
@@ -34,4 +34,3 @@ chmod +x demo/demo_menu.command demo/*/*.command
 xattr -dr com.apple.quarantine demo      # bỏ cảnh báo Gatekeeper
 ```
 Cần: Ghidra + PyGhidra (venv), NDK r29, plugin `omvll-ndk.dylib` v1.9.1, Rosetta (Apple Silicon).
-Bản Windows (`.bat`) và script cài môi trường: để sau.

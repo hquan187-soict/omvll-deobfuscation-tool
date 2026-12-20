@@ -1,0 +1,13 @@
+venv/
+omvll/
+external/
+archive/
+results/logs/
+.git/
+dist/
+ghidra.zip
+**/__pycache__/
+**/.DS_Store
+demo/output/
+demo/samples/
+freeze_*.tgz

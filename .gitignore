@@ -2,6 +2,7 @@
 venv/
 omvll/
 external/
+dist/
 .github/modernize/
 .DS_Store
 

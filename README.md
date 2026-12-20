@@ -2,7 +2,7 @@
 
 `odeob` là công cụ dòng lệnh phát hiện và gỡ rối thư viện Android arm64 (`.so`) đã qua O-MVLL.
 
-![Platform macOS](https://img.shields.io/badge/platform-macOS-333333)
+![Platform macOS | Linux | Windows](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-333333)
 ![Arch arm64](https://img.shields.io/badge/arch-arm64-345d87)
 ![Ghidra 12](https://img.shields.io/badge/Ghidra-12-a63232)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab)
@@ -27,39 +27,125 @@ Công cụ in kết quả ra Terminal và có thể lưu chú thích vào projec
 | ControlFlowBreaking (`bcf`) | Thay hàm gốc bằng một wrapper nhảy gián tiếp đến bản sao của thân hàm. | Địa chỉ bắt đầu mã thật và liên kết từ wrapper đến hàm đó. |
 | ControlFlowFlattening (`fla`, CFF) | Đưa các nhánh về một khối điều phối (dispatcher) dựa vào biến trạng thái để chọn đoạn mã tiếp theo. | Ánh xạ trạng thái sang case, các cạnh giữa case và nhánh mặc định giả. |
 
+## Tải bản phát hành
+
+Trên trang **Releases** của repo, chọn file theo hệ điều hành rồi giải nén.
+Mỗi bản có thư mục gốc `odeob-<version>/`. Dùng `SHA256SUMS` trong cùng bản phát hành để đối chiếu mã SHA-256.
+
+| File | Launcher |
+|---|---|
+| `odeob-<version>-macos.zip` | `./odeob` và các file `.command` trong `demo/` |
+| `odeob-<version>-linux.zip` | `./odeob` |
+| `odeob-<version>-windows.zip` | `.\odeob.ps1` hoặc `.\odeob.bat` |
+
 ## Cài đặt
 
-Để chạy `detect`, `deob` và các bài đánh giá, cần macOS, Ghidra 12.x, JDK 21 trở lên và Python 3.10 trở lên.
-Cài JDK trước khi chạy Ghidra. Với Homebrew, dùng `brew install ghidra`.
-Graphviz (`brew install graphviz`) chỉ cần khi vẽ CFG bằng `eval/plot_cfg.py`.
+`detect` và `deob` cần Python 3.10 trở lên, Ghidra 12.x và JDK 21 trở lên.
+Chạy các lệnh trong thư mục gốc sau khi giải nén hoặc clone repo.
+Nếu chỉ phân tích file có sẵn, có thể bỏ qua các dòng báo thiếu NDK và O-MVLL trong `doctor`.
+Graphviz chỉ cần khi vẽ CFG bằng `eval/plot_cfg.py`.
 
-Thay `<your-username>` bằng tên tài khoản GitHub chứa repo.
+### macOS
+
+Cài bằng Homebrew. Nếu đã có JDK phù hợp, có thể giữ nguyên `JAVA_HOME`.
 
 ```bash
-git clone https://github.com/<your-username>/odeob.git
-cd odeob
-python3 -m venv venv
+brew install openjdk@21 ghidra python@3.12
+export JAVA_HOME="$(brew --prefix openjdk@21)/libexec/openjdk.jdk/Contents/Home"
+python3.12 -m venv venv
 venv/bin/python -m pip install -r requirements.txt
+chmod +x odeob
 ./odeob doctor
 ```
 
-`doctor` kiểm tra cả bộ biên dịch. Nếu chỉ phân tích các file có sẵn, có thể bỏ qua
-các dòng báo thiếu Clang NDK, plugin O-MVLL và thư viện Python đi kèm plugin.
+### Linux
 
-| Biến môi trường | Giá trị mặc định hoặc cách chọn |
+Ví dụ cho Ubuntu 24.04 x86_64. Giải nén Ghidra vào thư mục cá nhân để CLI tự tìm.
+Trên Linux arm64, nếu thiếu decompiler native, xem [Chạy bằng Docker](#chạy-bằng-docker).
+
+```bash
+sudo apt-get update
+sudo apt-get install -y openjdk-21-jdk-headless python3-venv curl unzip
+curl -fL https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.3_build/ghidra_12.1.3_PUBLIC_20260817.zip -o ghidra.zip
+unzip -q ghidra.zip -d "$HOME"
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+chmod +x odeob
+./odeob doctor
+```
+
+### Windows
+
+Trong PowerShell, cài JDK và Python nếu máy chưa có.
+
+```powershell
+winget install Microsoft.OpenJDK.21
+winget install Python.Python.3.12
+```
+
+Mở lại PowerShell tại thư mục gốc để nhận `PATH` mới.
+
+```powershell
+$url = 'https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.3_build/ghidra_12.1.3_PUBLIC_20260817.zip'
+Invoke-WebRequest -Uri $url -OutFile ghidra.zip
+Expand-Archive -Path ghidra.zip -DestinationPath $HOME
+py -3.12 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\odeob.ps1 doctor
+.\odeob.ps1 detect .\samples\validate_license\libvalidate_license__str_bcf_fla.so
+.\odeob.ps1 deob .\samples\validate_license\libvalidate_license__str_bcf_fla.so --entry validate_license --json deob.json
+```
+
+Nếu PowerShell chặn script, dùng `.\odeob.bat doctor` và thay `.\odeob.ps1` bằng `.\odeob.bat` trong các lệnh trên.
+Trên Windows, truyền từng tên file cho `detect`. Launcher Bash lọc các dòng `INFO`, `WARN` và `[open_so]` trên stderr.
+Hai launcher Windows giữ nguyên log Ghidra.
+
+## Cấu hình môi trường
+
+| Biến | Giá trị mặc định hoặc cách chọn |
 |---|---|
-| `GHIDRA_INSTALL_DIR` | `/opt/homebrew/opt/ghidra/libexec`. Đổi nếu Ghidra được cài ở nơi khác. |
-| `JAVA_HOME` | Launcher gọi `/usr/libexec/java_home` nếu chưa đặt biến này. |
-| `ODEOB_PYTHON` | Đường dẫn đến trình thông dịch Python cho CLI, mặc định là `venv/bin/python` trong repo. |
-| `ODEOB_NDK` | Thư mục Android NDK r29, mặc định là `~/Library/Android/android-ndk-r29`. |
-| `ODEOB_OMVLL` | Thư mục chứa plugin và thư viện Python của O-MVLL, mặc định là `omvll/` ở gốc repo. |
+| `GHIDRA_INSTALL_DIR` | Thư mục chứa `Ghidra/application.properties`. Nếu chưa đặt, CLI tìm theo thứ tự bên dưới. |
+| `JAVA_HOME` | Thư mục JDK. Trên macOS, CLI thử `/usr/libexec/java_home` nếu chưa đặt. Khi không có `JAVA_HOME`, `doctor` tìm `java` trong `PATH`. |
+| `ODEOB_PYTHON` | Đường dẫn Python cho launcher. Mặc định là `venv/bin/python` hoặc `venv\Scripts\python.exe` trên Windows. |
+| `ODEOB_NDK` | Thư mục NDK r29. Trên macOS dùng `~/Library/Android/android-ndk-r29`, Linux tìm `~/Android/Sdk/ndk/29.*` rồi `~/android-ndk-r29`, Windows tìm `%LOCALAPPDATA%\Android\Sdk\ndk\29.*`. |
+| `ODEOB_OMVLL` | Thư mục chứa plugin và `Python-3.10.7/Lib`, mặc định là `omvll/` ở gốc repo. |
+| `ODEOB_OMVLL_PLUGIN` | Đường dẫn đầy đủ đến file plugin. Mặc định dùng `omvll-ndk.dylib` trên macOS hoặc `omvll-ndk.so` trên Linux trong thư mục O-MVLL. |
 
-Chỉ `obfuscate` cần thêm NDK r29 và O-MVLL 1.9.1. Trong thư mục O-MVLL phải có
-`omvll-ndk.dylib` và `Python-3.10.7/Lib`. Trên Apple Silicon, bộ công cụ x86_64 cần Rosetta.
+CLI tìm Ghidra theo thứ tự sau. Với mỗi mẫu `ghidra*`, CLI chọn phiên bản mới nhất có `Ghidra/application.properties`.
+
+- macOS tìm `/opt/homebrew/opt/ghidra/libexec` rồi `/usr/local/opt/ghidra/libexec`.
+- Linux tìm `/opt/ghidra`, `/usr/share/ghidra` rồi `~/ghidra*`.
+- Windows tìm `C:\ghidra*` rồi `%USERPROFILE%\ghidra*`.
+
+Chỉ `obfuscate` cần NDK r29 và O-MVLL 1.9.1. Trên Windows, dùng WSL và cài bộ công cụ Linux trong WSL.
+Trên Apple Silicon, bộ công cụ x86_64 cần Rosetta.
 Nếu macOS chặn Clang nạp plugin, đọc [script ký lại](setup/sign_build.sh) trước khi dùng
 vì script thay đổi chữ ký của cả Clang và plugin.
-
 CLI tự truyền `OMVLL_CONFIG`, `OMVLL_PYTHONPATH`, `OMVLL_TECH` và `OMVLL_FUNCS` cho Clang.
+
+## Chạy bằng Docker
+
+Từ bản clone hoặc gói Linux có cả `docker/Dockerfile` và `odeob`, chạy trong Bash.
+Image dùng Ubuntu 24.04 và Ghidra 12.1.3. Trên arm64, bước build biên dịch decompiler nếu bản tải về thiếu file này.
+
+```bash
+docker build -f docker/Dockerfile -t odeob .
+docker run --rm odeob detect samples/validate_license/libvalidate_license__str_bcf_fla.so
+mkdir -p output
+docker run --rm -v "$PWD/samples:/samples:ro" -v "$PWD/output:/out" odeob \
+  deob /samples/validate_license/libvalidate_license__str_bcf_fla.so \
+  --entry validate_license --json /out/deob.json
+```
+
+Thư mục `samples/` được gắn ở chế độ chỉ đọc. Báo cáo nằm ở `output/deob.json` trên máy chủ.
+
+## Trạng thái kiểm thử theo hệ điều hành
+
+| Hệ điều hành | Trạng thái |
+|---|---|
+| macOS (Apple Silicon) | Đã kiểm thử đầy đủ. |
+| Linux | Đã kiểm thử `detect` và `deob` trong container Ubuntu 24.04 arm64 dựng từ `docker/Dockerfile`: kết quả `detect` trên 40 file trong `corpus/build/` trùng với macOS. Chưa kiểm thử `obfuscate` và chưa chạy trên máy x86_64. |
+| Windows | Chưa kiểm thử trên máy Windows thật. `obfuscate` không được hỗ trợ vì O-MVLL 1.9.1 không có bản Windows. |
 
 ## Sử dụng
 
@@ -213,14 +299,19 @@ trước khi lọc trùng, nên số mẫu khác với bảng đánh giá chính
 eval/run_eval.sh
 ```
 
-Dự trù khoảng 15 phút tùy máy. Script dùng `venv/bin/python` và ghi log vào
+Trên Windows, chạy script bằng Git Bash hoặc WSL. Dùng venv của hệ điều hành đang chạy script.
+Dự trù khoảng 15 phút tùy máy. Script tìm `venv/bin/python` rồi `venv/Scripts/python.exe` và ghi log vào
 `results/runs/<UTC>_<tên>.log` với các tên `w6_eval`, `w10_emu_neon`, `wC_eval`,
 `eval_all` và `detect3`. Kết quả quét từng file nằm trong `results/runs/<UTC>_detect3.json`.
 
 ## Cấu trúc thư mục
 
 ```text
-odeob                 Launcher Bash cho CLI
+odeob                 Launcher Bash cho macOS và Linux
+odeob.bat             Launcher Command Prompt cho Windows
+odeob.ps1             Launcher PowerShell cho Windows
+docker/               Dockerfile cho Linux arm64 và amd64
+scripts/              package_release.sh tạo ba gói ZIP từ HEAD và SHA256SUMS
 requirements.txt      Các gói Python và phiên bản
 CHANGELOG.md          Thay đổi theo phiên bản
 images/               CFG và ảnh minh họa trong README
@@ -241,7 +332,9 @@ setup/                Script và cấu hình ký trên macOS
 
 ## Giới hạn hiện tại
 
-- Phạm vi đã kiểm thử là macOS, thư viện Android arm64, O-MVLL 1.9.1, NDK r29 và `-O2`.
+- Kết quả đánh giá trên được thu trên macOS (Apple Silicon) với thư viện Android arm64, O-MVLL 1.9.1, NDK r29 và `-O2`.
+- Linux và Windows hỗ trợ `detect` và `deob`. Xem [trạng thái kiểm thử](#trạng-thái-kiểm-thử-theo-hệ-điều-hành) trước khi đối chiếu kết quả.
+- `obfuscate` cần plugin phù hợp với máy chạy Clang. O-MVLL 1.9.1 không có bản Windows. Dùng WSL với bộ công cụ Linux.
 - Detector nhận diện dấu hiệu của ba kỹ thuật trên, không xác định phiên bản O-MVLL.
 - Tập mẫu nhỏ. Kết quả trên các hàm C này chưa cho biết độ chính xác trên thư viện lớn.
 - Kiểm chứng động chạy trong emulator, chưa đối chiếu trên thiết bị Android.

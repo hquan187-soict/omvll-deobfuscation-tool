@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# odeob --- launcher cua cong cu (macOS). Dat bien moi truong cho Ghidra/Java roi goi cli.py trong venv.
+# odeob --- launcher Bash cho macOS va Linux.
 #   ./odeob obfuscate src.c -o out.so --str --bcf --fla
 #   ./odeob detect a.so b.so
 #   ./odeob deob a.so [--entry ten_ham] [--project ghidra_proj] [--json out.json]
 #   ./odeob doctor
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}"
-if [ -z "${JAVA_HOME:-}" ] && [ -x /usr/libexec/java_home ]; then export JAVA_HOME="$(/usr/libexec/java_home)"; fi
 PY="${ODEOB_PYTHON:-$ROOT/venv/bin/python}"
-exec "$PY" "$ROOT/tool/cli.py" "$@" 2> >(grep -v "^INFO \|^WARN \|^\[open_so\]" >&2)
+if ! command -v "$PY" >/dev/null; then
+  echo "Khong tim thay Python: $PY. Chay 'python3 -m venv venv' tai goc repo hoac dat ODEOB_PYTHON." >&2
+  exit 1
+fi
+# Giu stdout tren fd 3, chi loc stderr va tra ma thoat cua Python.
+{
+  "$PY" "$ROOT/tool/cli.py" "$@" 2>&1 >&3 3>&- | grep -Ev '^(INFO |WARN |\[open_so\])' >&2 \
+    || exit "${PIPESTATUS[0]}"
+} 3>&1
